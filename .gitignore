@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-pack/
+build/
+*.tsbuildinfo
+
+# Local runtime / archive
+.archive-legacy/
+.workbuddy/
+.know-data/
+data/
+*.db
+*.sqlite
+
+# Logs
+*.log
+
+# Env / secrets
+.env
+.env.*
+local_secrets.py
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

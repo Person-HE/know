@@ -1,0 +1,415 @@
+@layer base {
+  :root {
+    /* ══════════════════════════════════════════════════════════════
+       概念：「洇墨」——种子 804 → 印刷与装帧 → 油墨渗透
+       这个知识库是一张正在洇墨的纸：解析/蒸馏时墨从内容渗进骨架。
+
+       印务长的三条规矩（人格锚点）：
+       1. 边界永不硬切——洇边羽化，1px 细线 + 渐隐；
+       2. 永不使用纯白（L=1）纯黑（L=0）——一切颜色带墨色倾向；
+       3. 阴影是渗透的结果——4 层弥散、模糊翻倍、带墨色相，非硬偏移。
+
+       色彩：OKLCH 沿明度轴 L 排布（油墨浓淡）
+       · 墨 paper：未着墨的生宣纸 h≈80，L 0.96–0.62
+       · 墨骨 bone：印透的暖墨 h≈35，L 0.90–0.15
+       · 朱砂 glint：唯一渗透的活墨（强调/峰值）h≈30
+       · 靛青 indigo：冷对位墨（链接/info）h≈255
+       ══════════════════════════════════════════════════════════════ */
+
+    /* ── Paper · 生宣纸（基底，永远带一点暖，永不纯白）──────────── */
+    --color-paper-50:  oklch(0.968 0.008 80); /* 最高面：仅比白纸暗一档 */
+    --color-paper-100: oklch(0.945 0.012 80); /* surface 面板 */
+    --color-paper-200: oklch(0.920 0.015 80); /* bg-secondary */
+    --color-paper-300: oklch(0.895 0.018 80); /* bg 默认 */
+    --color-paper-400: oklch(0.855 0.020 80);
+    --color-paper-500: oklch(0.805 0.021 80);
+    --color-paper-600: oklch(0.745 0.022 80);
+    --color-paper-700: oklch(0.675 0.022 80);
+    --color-paper-800: oklch(0.600 0.021 80);
+    --color-paper-900: oklch(0.530 0.020 80);
+    --color-paper-950: oklch(0.470 0.019 80);
+
+    /* ── Bone · 渗透墨（骨架/文字：印得越久越深的暖墨）──────────── */
+    --color-bone-50:  oklch(0.928 0.012 35);
+    --color-bone-100: oklch(0.878 0.014 35);
+    --color-bone-200: oklch(0.800 0.016 35); /* hairline 分隔 */
+    --color-bone-300: oklch(0.700 0.018 35); /* 弱墨线 */
+    --color-bone-400: oklch(0.588 0.020 35); /* muted 文字 */
+    --color-bone-500: oklch(0.478 0.022 35); /* 标准墨线 */
+    --color-bone-600: oklch(0.395 0.024 35);
+    --color-bone-700: oklch(0.325 0.025 35); /* 次要文字 */
+    --color-bone-800: oklch(0.265 0.026 35);
+    --color-bone-900: oklch(0.215 0.026 35); /* 主文字 */
+    --color-bone-950: oklch(0.185 0.025 35); /* 近黑（永不 L<0.18） */
+
+    /* ── Glint · 渗透朱砂（唯一主动强调：活墨，未干透）────────────── */
+    --color-glint-50:  oklch(0.962 0.022 30);
+    --color-glint-100: oklch(0.922 0.042 30);
+    --color-glint-200: oklch(0.862 0.075 30);
+    --color-glint-300: oklch(0.782 0.112 30);
+    --color-glint-400: oklch(0.692 0.148 30);
+    --color-glint-500: oklch(0.598 0.170 30); /* 主朱砂：饱和但不过艳 */
+    --color-glint-600: oklch(0.520 0.162 30);
+    --color-glint-700: oklch(0.448 0.146 30);
+    --color-glint-800: oklch(0.385 0.126 30);
+    --color-glint-900: oklch(0.332 0.104 30);
+    --color-glint-950: oklch(0.292 0.086 30);
+
+    /* ── Indigo · 靛青墨（冷对位：链接/信息，压低彩度）────────────── */
+    --color-indigo-50:  oklch(0.952 0.020 255);
+    --color-indigo-100: oklch(0.908 0.035 255);
+    --color-indigo-200: oklch(0.852 0.052 258);
+    --color-indigo-300: oklch(0.778 0.078 258);
+    --color-indigo-400: oklch(0.698 0.105 258);
+    --color-indigo-500: oklch(0.615 0.126 258);
+    --color-indigo-600: oklch(0.532 0.120 260);
+    --color-indigo-700: oklch(0.455 0.107 260);
+    --color-indigo-800: oklch(0.378 0.092 260);
+    --color-indigo-900: oklch(0.308 0.076 260);
+    --color-indigo-950: oklch(0.258 0.062 260);
+
+    /* ── 渗透拓印（选中高亮：墨在纸背洇出的痕）──────────────────── */
+    --color-marker:      oklch(0.938 0.095 88);
+    --color-marker-soft: oklch(0.948 0.065 88);
+    --color-marker-ink:  oklch(0.28 0.035 35); /* 洇痕上的墨字 */
+
+    /* ── 纸墨分层 ────────────────────────────────────────────────── */
+    --color-bg:           var(--color-paper-300);
+    --color-bg-secondary: var(--color-paper-200);
+    --color-bg-tertiary:  var(--color-paper-100);
+    --color-surface:      var(--color-paper-100);
+    --color-surface-secondary: var(--color-paper-200);
+    --color-surface-elevated:  var(--color-paper-50);
+    /* 洇边：墨线偏细（1px 视觉），靠羽化渐隐表达边界 */
+    --color-border:        var(--color-bone-300);
+    --color-border-secondary: var(--color-bone-400);
+    --color-divider:       var(--color-bone-200);
+
+    /* ── Text · 墨色递进（渗透浓度：三级 87/60/38 结构）──────────── */
+    --color-text:          oklch(0.215 0.026 35);
+    --color-text-secondary:oklch(0.360 0.026 35);
+    --color-text-tertiary: oklch(0.560 0.022 35);
+    --color-text-muted:    oklch(0.640 0.018 35);
+    --color-text-inverse:  oklch(0.955 0.010 80);
+    --color-text-link:     oklch(0.470 0.115 258);
+
+    --color-surface-raised: oklch(0.955 0.010 80);
+    --color-bg-subtle:      var(--color-paper-200);
+    --color-skeleton-base:  var(--color-bone-100);
+    --color-fg-on-solid:    oklch(0.968 0.008 80);
+
+    /* ── 语义默认色（带墨倾向，永不纯色）───────────────────────── */
+    --color-primary: var(--color-glint-500);
+    --color-success: oklch(0.615 0.135 152);
+    --color-warning: oklch(0.705 0.125 68);
+    --color-error:   oklch(0.578 0.172 27);
+    --color-info:    var(--color-indigo-500);
+    --color-neutral: var(--color-bone-500);
+
+    --color-primary-50:  var(--color-glint-50);
+    --color-primary-100: var(--color-glint-100);
+    --color-primary-200: var(--color-glint-200);
+    --color-primary-300: var(--color-glint-300);
+    --color-primary-400: var(--color-glint-400);
+    --color-primary-500: var(--color-glint-500);
+    --color-primary-600: var(--color-glint-600);
+    --color-primary-700: var(--color-glint-700);
+    --color-primary-800: var(--color-glint-800);
+    --color-primary-900: var(--color-glint-900);
+    --color-primary-950: var(--color-glint-950);
+
+    /* ── 状态色 ──────────────────────────────────────────────────── */
+    --color-primary-hover:  var(--color-glint-600);
+    --color-primary-active: var(--color-glint-700);
+    --color-surface-hover:  var(--color-paper-100);
+    --color-surface-active: var(--color-paper-200);
+    --color-surface-disabled: var(--color-paper-300);
+    --color-text-disabled:  var(--color-bone-300);
+    --color-border-disabled: var(--color-bone-200);
+    --color-border-strong:  var(--color-bone-700);
+    --color-danger:         var(--color-error-600);
+    --color-danger-hover:   var(--color-error-700);
+    --color-danger-active:  var(--color-error-800);
+    --color-ring:           var(--color-glint-400 / 0.45);
+
+    --color-chip:      var(--color-glint-600);
+    --color-chip-soft: var(--color-glint-100);
+
+    /* ── 墨/纸 ───────────────────────────────────────────────────── */
+    --color-ink:       var(--color-bone-950);
+    --color-ink-soft: oklch(0.215 0.026 35 / 0.08); /* 弥散阴影用：低 alpha 墨 */
+    --color-paper:     var(--color-bg);
+
+    /* ── Typography · 中文密集 UI 1.25 比例（铅印传统：标题宋/正文黑）─ */
+    --font-sans: 'Noto Sans SC','HarmonyOS Sans','MiSans','Microsoft YaHei',-apple-system,'Segoe UI',sans-serif;
+    --font-serif: 'Noto Serif SC','Source Han Serif SC','SimSun',serif;
+    --font-mono: 'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;
+
+    --text-xs: 0.75rem;  --text-xs--line-height: 1.125rem;
+    --text-sm: 0.875rem; --text-sm--line-height: 1.3125rem;
+    --text-base: 0.9375rem; --text-base--line-height: 1.5625rem;
+    --text-lg: 1.0625rem;--text-lg--line-height: 1.6875rem;
+    --text-xl: 1.25rem;  --text-xl--line-height: 1.75rem;
+    --text-2xl: 1.5rem;  --text-2xl--line-height: 1.875rem;
+    --text-3xl: 1.875rem;--text-3xl--line-height: 2.25rem;
+    --text-4xl: 2.25rem; --text-4xl--line-height: 2.625rem;
+
+    --text-h1: 1.875rem; --text-h1--line-height: 2.375rem;
+    --text-h2: 1.5rem;   --text-h2--line-height: 1.875rem;
+    --text-h3: 1.25rem;  --text-h3--line-height: 1.625rem;
+    --text-h4: 1.0625rem;--text-h4--line-height: 1.4375rem;
+    --text-body: 0.875rem; --text-body--line-height: 1.4375rem;
+    --text-body-sm: 0.8125rem; --text-body-sm--line-height: 1.34375rem;
+    --text-caption: 0.75rem; --text-caption--line-height: 1.125rem;
+    --text-code: 0.8125rem; --text-code--line-height: 1.3125rem;
+
+    --text-button-xs: 0.8125rem;
+    --text-button-sm: 0.875rem;
+    --text-button: 0.9375rem;
+    --text-button-lg: 1.0625rem;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* ── Spacing · 8pt 基线 ─────────────────────────────────────── */
+    --space-0-5: 0.125rem;
+    --space-1: 0.25rem;
+    --space-1-5: 0.375rem;
+    --space-2: 0.5rem;
+    --space-2-5: 0.625rem;
+    --space-3: 0.75rem;
+    --space-3-5: 0.875rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-7: 1.75rem;
+    --space-8: 2rem;
+    --space-9: 2.25rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-14: 3.5rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+
+    /* ── Border Radius · 洇墨盒子（墨渗出的圆浑边）──────────────── */
+    --radius-none: 0;
+    --radius-sm: 0.375rem;
+    --radius: 0.5rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+    --radius-full: 9999px;
+
+    /* ── Shadows · 渗透弥散（4.5 节规范：4 层、模糊翻倍、墨色相）────
+       油墨渗入纸纤维是弥散过程——阴影颜色用去饱和墨褐而非纯黑 */
+    --shadow-sm:
+      0 1px 2px oklch(0.215 0.026 35 / 0.05),
+      0 2px 4px oklch(0.215 0.026 35 / 0.04);
+    --shadow:
+      0 1px 2px oklch(0.215 0.026 35 / 0.05),
+      0 4px 8px oklch(0.215 0.026 35 / 0.05),
+      0 8px 16px oklch(0.215 0.026 35 / 0.04);
+    --shadow-md:
+      0 1px 2px oklch(0.215 0.026 35 / 0.05),
+      0 4px 8px oklch(0.215 0.026 35 / 0.05),
+      0 10px 20px oklch(0.215 0.026 35 / 0.05),
+      0 18px 36px oklch(0.215 0.026 35 / 0.04);
+    --shadow-lg:
+      0 2px 4px oklch(0.215 0.026 35 / 0.06),
+      0 6px 12px oklch(0.215 0.026 35 / 0.06),
+      0 14px 28px oklch(0.215 0.026 35 / 0.05),
+      0 28px 56px oklch(0.215 0.026 35 / 0.04);
+    --shadow-xl:
+      0 2px 4px oklch(0.215 0.026 35 / 0.06),
+      0 8px 16px oklch(0.215 0.026 35 / 0.06),
+      0 18px 36px oklch(0.215 0.026 35 / 0.05),
+      0 36px 72px oklch(0.215 0.026 35 / 0.04);
+    --shadow-2xl:
+      0 4px 8px oklch(0.215 0.026 35 / 0.07),
+      0 12px 24px oklch(0.215 0.026 35 / 0.06),
+      0 24px 48px oklch(0.215 0.026 35 / 0.05),
+      0 48px 96px oklch(0.215 0.026 35 / 0.04);
+    /* 压凹（烫金压凹的对位）：内凹比外凸更"渗" */
+    --shadow-inner: inset 0 1px 3px oklch(0.215 0.026 35 / 0.07), inset 0 0 0 1px oklch(0.968 0.008 80 / 0.5);
+    --shadow-focus: 0 0 0 3px var(--color-glint-300 / 0.45);
+    --shadow-focus-danger: 0 0 0 3px var(--color-error-500 / 0.45);
+
+    /* ── z-index ────────────────────────────────────────────────── */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    --z-toast: 1080;
+
+    /* ── Transitions（渗透是指数扩散：快起慢收，禁用 linear）───── */
+    --duration-fast: 110ms;
+    --duration-normal: 220ms;
+    --duration-slow: 360ms;
+    --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-hydraulic: cubic-bezier(0.6, 0, 0.16, 1);
+    --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+    /* 渗透缓动：快速浸润后长尾洇开（油墨扩散的真实曲线） */
+    --ease-bleed: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --duration-hydraulic: 420ms;
+    --duration-ink-bleed: 800ms; /* 墨晕渗透峰值专用 */
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     深色模式：「夜墨」——纸=深炭墨纸、墨=浅暖、朱砂降饱和提亮
+     渗透逻辑反转：暗底上靠纸的明度差分层，彩色降饱和 20–30%
+     ══════════════════════════════════════════════════════════════ */
+  .dark {
+    --color-paper-50:  oklch(0.295 0.012 80);
+    --color-paper-100: oklch(0.268 0.011 80);
+    --color-paper-200: oklch(0.232 0.010 80);
+    --color-paper-300: oklch(0.198 0.009 80);
+    --color-paper-400: oklch(0.165 0.008 80);
+    --color-paper-500: oklch(0.135 0.007 80);
+    --color-paper-600: oklch(0.105 0.005 80);
+    --color-paper-700: oklch(0.080 0.004 80);
+    --color-paper-800: oklch(0.058 0.003 80);
+    --color-paper-900: oklch(0.040 0.003 80);
+    --color-paper-950: oklch(0.028 0.002 80); /* 永不纯黑 */
+
+    --color-bone-50:  oklch(0.485 0.020 35);
+    --color-bone-100: oklch(0.565 0.022 35);
+    --color-bone-200: oklch(0.655 0.022 35);
+    --color-bone-300: oklch(0.740 0.020 35);
+    --color-bone-400: oklch(0.810 0.018 35);
+    --color-bone-500: oklch(0.868 0.016 35);
+    --color-bone-600: oklch(0.912 0.013 35);
+    --color-bone-700: oklch(0.948 0.010 35);
+    --color-bone-800: oklch(0.972 0.008 35);
+    --color-bone-900: oklch(0.988 0.006 35);
+    --color-bone-950: oklch(0.995 0.005 35);
+
+    --color-glint-50:  oklch(0.295 0.085 30);
+    --color-glint-100: oklch(0.355 0.105 30);
+    --color-glint-200: oklch(0.425 0.128 30);
+    --color-glint-300: oklch(0.508 0.148 30);
+    --color-glint-400: oklch(0.590 0.158 30);
+    --color-glint-500: oklch(0.678 0.150 30);
+    --color-glint-600: oklch(0.755 0.128 30);
+    --color-glint-700: oklch(0.825 0.098 30);
+    --color-glint-800: oklch(0.888 0.068 30);
+    --color-glint-900: oklch(0.935 0.040 30);
+    --color-glint-950: oklch(0.965 0.022 30);
+
+    --color-indigo-50:  oklch(0.335 0.090 255);
+    --color-indigo-100: oklch(0.405 0.105 258);
+    --color-indigo-200: oklch(0.488 0.115 258);
+    --color-indigo-300: oklch(0.572 0.125 258);
+    --color-indigo-400: oklch(0.652 0.125 258);
+    --color-indigo-500: oklch(0.728 0.120 258);
+    --color-indigo-600: oklch(0.792 0.108 258);
+    --color-indigo-700: oklch(0.858 0.085 258);
+    --color-indigo-800: oklch(0.912 0.058 255);
+    --color-indigo-900: oklch(0.952 0.032 255);
+    --color-indigo-950: oklch(0.975 0.018 255);
+
+    --color-marker:      oklch(0.610 0.055 95);
+    --color-marker-soft: oklch(0.555 0.042 95);
+    --color-marker-ink:  oklch(0.94 0.012 80);
+
+    --color-bg:           var(--color-paper-300);
+    --color-bg-secondary: var(--color-paper-200);
+    --color-bg-tertiary:  var(--color-paper-100);
+    --color-surface:      var(--color-paper-100);
+    --color-surface-secondary: var(--color-paper-200);
+    --color-surface-elevated:  var(--color-paper-50);
+    --color-border:       oklch(0.740 0.020 35 / 0.35);
+    --color-border-secondary: oklch(0.810 0.018 35 / 0.45);
+    --color-divider:      oklch(0.655 0.022 35 / 0.25);
+
+    --color-text:          oklch(0.955 0.010 35);
+    --color-text-secondary:oklch(0.878 0.016 35);
+    --color-text-tertiary: oklch(0.758 0.020 35);
+    --color-text-muted:    oklch(0.658 0.020 35);
+    --color-text-inverse:  oklch(0.198 0.010 80);
+    --color-text-link:     oklch(0.732 0.118 258);
+
+    --color-surface-raised: oklch(0.300 0.010 80);
+    --color-bg-subtle:      var(--color-paper-200);
+    --color-skeleton-base:  var(--color-bone-100);
+    --color-fg-on-solid:    oklch(0.968 0.010 80);
+
+    --color-primary: var(--color-glint-500);
+    --color-success: oklch(0.718 0.128 152);
+    --color-warning: oklch(0.798 0.108 68);
+    --color-error:   oklch(0.678 0.155 27);
+    --color-info:    var(--color-indigo-500);
+    --color-neutral: var(--color-bone-500);
+
+    --color-primary-50:  var(--color-glint-50);
+    --color-primary-100: var(--color-glint-100);
+    --color-primary-200: var(--color-glint-200);
+    --color-primary-300: var(--color-glint-300);
+    --color-primary-400: var(--color-glint-400);
+    --color-primary-500: var(--color-glint-500);
+    --color-primary-600: var(--color-glint-600);
+    --color-primary-700: var(--color-glint-700);
+    --color-primary-800: var(--color-glint-800);
+    --color-primary-900: var(--color-glint-900);
+    --color-primary-950: var(--color-glint-950);
+
+    --color-primary-hover:  var(--color-glint-600);
+    --color-primary-active: var(--color-glint-700);
+    --color-surface-hover:  var(--color-paper-100);
+    --color-surface-active: var(--color-paper-200);
+    --color-surface-disabled: var(--color-paper-300);
+    --color-text-disabled:  var(--color-bone-200);
+    --color-border-disabled:var(--color-bone-100);
+    --color-border-strong:  var(--color-bone-700);
+    --color-danger:         var(--color-error-700);
+    --color-danger-hover:   var(--color-error-600);
+    --color-danger-active:  var(--color-error-500);
+    --color-ring:           var(--color-glint-500 / 0.4);
+
+    --color-chip:      var(--color-glint-500);
+    --color-chip-soft: var(--color-glint-200);
+
+    --color-ink:       var(--color-bone-50);
+    --color-ink-soft:  oklch(0 0 0 / 0.35);
+    --color-paper:     var(--color-bg);
+
+    /* 夜墨弥散：阴影深于纸面但仍带墨倾向 */
+    --shadow-sm:
+      0 1px 2px oklch(0.028 0.002 80 / 0.5),
+      0 2px 4px oklch(0.028 0.002 80 / 0.4);
+    --shadow:
+      0 1px 2px oklch(0.028 0.002 80 / 0.5),
+      0 4px 8px oklch(0.028 0.002 80 / 0.45),
+      0 8px 16px oklch(0.028 0.002 80 / 0.4);
+    --shadow-md:
+      0 1px 2px oklch(0.028 0.002 80 / 0.5),
+      0 4px 8px oklch(0.028 0.002 80 / 0.45),
+      0 10px 20px oklch(0.028 0.002 80 / 0.4),
+      0 18px 36px oklch(0.028 0.002 80 / 0.35);
+    --shadow-lg:
+      0 2px 4px oklch(0.028 0.002 80 / 0.55),
+      0 6px 12px oklch(0.028 0.002 80 / 0.5),
+      0 14px 28px oklch(0.028 0.002 80 / 0.45),
+      0 28px 56px oklch(0.028 0.002 80 / 0.35);
+    --shadow-xl:
+      0 2px 4px oklch(0.028 0.002 80 / 0.55),
+      0 8px 16px oklch(0.028 0.002 80 / 0.5),
+      0 18px 36px oklch(0.028 0.002 80 / 0.45),
+      0 36px 72px oklch(0.028 0.002 80 / 0.35);
+    --shadow-2xl:
+      0 4px 8px oklch(0.028 0.002 80 / 0.6),
+      0 12px 24px oklch(0.028 0.002 80 / 0.5),
+      0 24px 48px oklch(0.028 0.002 80 / 0.45),
+      0 48px 96px oklch(0.028 0.002 80 / 0.35);
+    --shadow-inner: inset 0 1px 3px oklch(0.028 0.002 80 / 0.6), inset 0 0 0 1px oklch(0.955 0.010 80 / 0.04);
+  }
+}

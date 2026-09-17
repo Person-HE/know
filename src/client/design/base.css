@@ -1,0 +1,178 @@
+@layer base {
+  /* ── Reset ─────────────────────────────────────────────────────── */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    height: 100%;
+  }
+
+  body {
+    height: 100%;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    /* 中文正文行高 1.6–1.7，冻土层理般疏朗 */
+    line-height: 1.65;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    overflow: hidden;
+    user-select: none;
+    /* 禁用伪粗体：中文不发假粗 */
+    font-synthesis: none;
+    /* 中西文/数字自动间距 */
+    text-autospace: normal;
+    text-spacing-trim: trim-start;
+    line-break: strict;
+    word-break: keep-all;
+  }
+
+  /* ── Headings · 冻层剖面：无衬线几何 + 负字距，不用衬线宋 ────── */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+
+  h4 {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+  }
+
+  /* 中文 25–35 字/行 */
+  p {
+    max-width: 34em;
+  }
+
+  #root {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  a {
+    color: var(--color-text-link);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+
+  a:hover {
+    color: var(--color-primary);
+  }
+
+  /* ── Selection · 融痕标记 ───────────────────────────────────────── */
+  ::selection {
+    background-color: var(--color-marker);
+    color: var(--color-text);
+  }
+
+  .dark ::selection {
+    background-color: var(--color-primary-700);
+    color: var(--color-primary-50);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  /* ── Focus-visible · 冻缝光晕 ───────────────────────────────────── */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  /* ── Scrollbar · 冰面细缝 ───────────────────────────────────────── */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-neutral-300) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: var(--color-neutral-600) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-neutral-300);
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    background-clip: content-box;
+  }
+
+  .dark *::-webkit-scrollbar-thumb {
+    background-color: var(--color-neutral-600);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-neutral-400);
+  }
+
+  .dark *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-neutral-500);
+  }
+
+  /* ── Reduced motion ─────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

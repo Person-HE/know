@@ -1,0 +1,15 @@
+export const ROUTES = {
+  ROOT: '/',
+  HOME: '/',
+  WORKSPACE: '/workspace',
+  GRAPH: '/graph',
+  CHAT: '/chat',
+  DRAFTS: '/drafts',
+  DRAFT_DETAIL: '/drafts/:draftId',
+  PROFILE: '/profile',
+  PROFILE_ONBOARDING: '/profile/onboarding',
+  KB_LIST: '/kb',
+  KB_SETTINGS: '/kb/:kbId/settings',
+  PERSONAL_DISTILL: '/personal-distill',
+  SETTINGS: '/settings',
+} as const;

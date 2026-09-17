@@ -1,0 +1,509 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.65; /* 中文正文行高 1.6–1.7 */
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    overflow: hidden;
+    user-select: none;
+    font-synthesis: none; /* 禁用伪粗体，中文不发假粗 */
+    text-autospace: normal; /* 中西文/数字自动间距 */
+    text-spacing-trim: trim-start; /* Chromium 生效，其余回退 */
+    line-break: strict;
+    word-break: keep-all;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif); /* 铅印传统：标题用宋 */
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+  }
+
+  p {
+    max-width: 34em; /* 中文 25–35 字/行 */
+  }
+
+  #root {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  a {
+    color: var(--color-text-link);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-bleed);
+  }
+
+  a:hover {
+    color: var(--color-primary);
+  }
+
+  ::selection {
+    background-color: var(--color-marker-soft);
+    color: var(--color-marker-ink);
+  }
+
+  .dark ::selection {
+    background-color: var(--color-primary-700);
+    color: var(--color-primary-50);
+  }
+
+  input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+}
+
+@layer components {
+  /* ── 全局线宽托底：洇墨的线是细的（1px），靠羽化与弥散表达边界 ── */
+  .border { border-width: 1px; }
+  .border-2 { border-width: 1.5px; }
+  .border-t { border-top-width: 1px; }
+  .border-b { border-bottom-width: 1px; }
+
+  /* ── 洇墨纸：纸面纤维噪点（吸墨纸的肌理，5%） ─────────────────── */
+  .lantern-paper {
+    position: relative;
+  }
+  .lantern-paper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    filter: url(#paper-fiber);
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+  }
+
+  /* 墨渗光晕（朱砂从内容渗出的余韵）：低强度、大半径 */
+  .glow-wash {
+    position: relative;
+    overflow: hidden;
+  }
+  .glow-wash::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(140% 70% at 50% 0%, var(--color-glint-500 / 0.05), transparent 60%),
+      linear-gradient(180deg, var(--color-glint-300 / 0.035), transparent 40%);
+  }
+
+  /* ── 洇边（bleed edge）：印务长的规矩——边界永不硬切 ──────────────
+     细墨线 + 底缘羽化渐隐：像墨渗出纸边又被纸吸住 */
+  .bone-line {
+    box-shadow: inset 0 -1px 0 var(--color-bone-300),
+                inset 0 -2px 0 var(--color-bone-300 / 0.35),
+                inset 0 -4px 0 var(--color-bone-300 / 0.12);
+  }
+  .dark .bone-line {
+    box-shadow: inset 0 -1px 0 var(--color-bone-400 / 0.4),
+                inset 0 -2px 0 var(--color-bone-400 / 0.18),
+                inset 0 -4px 0 var(--color-bone-400 / 0.07);
+  }
+
+  /* ── 洇墨面板（卡片/浮层抬升）：细边 + 弥散渗透阴影 ────────────── */
+  .lantern-panel {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow);
+  }
+
+  /* ── 墨环（图腾/表盘）：内渗描边 */
+  .light-ring {
+    border-radius: var(--radius-full);
+    box-shadow: inset 0 0 0 1px var(--color-bone-300),
+                inset 0 1px 2px var(--color-paper-50 / 0.6),
+                var(--shadow-sm);
+  }
+  .dark .light-ring {
+    box-shadow: inset 0 0 0 1px var(--color-bone-400 / 0.5),
+                inset 0 1px 2px var(--color-paper-50 / 0.3),
+                var(--shadow-sm);
+  }
+  .light-needle {
+    transform-origin: 50% 85%;
+    transition: transform var(--duration-hydraulic) var(--ease-hydraulic);
+  }
+
+  /* ── 文本语意工具类（供组件复用） ─────────────────────────────────── */
+  .text-code {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+  }
+  .text-caption {
+    letter-spacing: 0.01em;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ── 滚动条 ─────────────────────────────────────────────────────── */
+  .kb-scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-neutral-300) transparent;
+  }
+  .dark .kb-scrollbar-thin {
+    scrollbar-color: var(--color-neutral-600) transparent;
+  }
+  .kb-scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .kb-scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .kb-scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-neutral-300);
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    background-clip: content-box;
+  }
+  .dark .kb-scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-neutral-600);
+  }
+  .kb-scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-neutral-400);
+  }
+  .dark .kb-scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-neutral-500);
+  }
+
+  .kb-scrollbar-none {
+    scrollbar-width: none;
+  }
+  .kb-scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── 全局纸纤维噪点 SVG filter（隐藏、常驻） ────────────────────────── */
+svg.paper-fiber-def {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   墨晕渗透 keyframes（峰值表达层）
+   渗透三段：源点浸润 → 朱砂沿纤维洇开 → 边缘吃墨定色后余韵消散
+   ══════════════════════════════════════════════════════════════ */
+@keyframes selection-trace {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes comet-travel {
+  0%   { offset-distance: 0%;   opacity: 0; }
+  8%   { offset-distance: 0%;   opacity: 1; }
+  82%  { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes ink-bleed-splash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  18% {
+    opacity: 0.85;
+    transform: scale(0.55);
+  }
+  55% {
+    opacity: 0.55;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+/* 目标面板受墨：朱砂内晕从边缘渗入后定色 */
+@keyframes ink-soak-target {
+  0% {
+    box-shadow: inset 0 0 0 1px var(--color-glint-500 / 0.7),
+                inset 0 0 24px var(--color-glint-500 / 0.3);
+  }
+  40% {
+    box-shadow: inset 0 0 0 1px var(--color-glint-500 / 0.5),
+                inset 0 0 48px var(--color-glint-500 / 0.22);
+  }
+  100% {
+    box-shadow: inset 0 0 0 1px var(--color-glint-500 / 0),
+                inset 0 0 0 var(--color-glint-500 / 0);
+  }
+}
+/* 骑缝章（任务完成/结尾时刻）：朱砂印落下洇开 */
+@keyframes seal-stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.6);
+  }
+  55% {
+    opacity: 0.92;
+    transform: rotate(-8deg) scale(0.94);
+  }
+  100% {
+    opacity: 0.85;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+/* ── 编辑器 Markdown 实时预览排版 ────────────────────────────────────
+   仅作用于编辑器右侧预览（renderMarkdown 产物），与后端预览服务无关。
+   颜色一律取语义 token，随浅色/深色主题自动切换。 */
+@layer components {
+  .kb-markdown-body {
+    line-height: 1.75;
+    word-break: break-word;
+  }
+  .kb-markdown-body > *:first-child { margin-top: 0; }
+  .kb-markdown-body > *:last-child { margin-bottom: 0; }
+
+  .kb-markdown-body h1,
+  .kb-markdown-body h2,
+  .kb-markdown-body h3,
+  .kb-markdown-body h4,
+  .kb-markdown-body h5,
+  .kb-markdown-body h6 {
+    margin: 1.2em 0 0.5em;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-text);
+  }
+  .kb-markdown-body h1 { font-size: 1.5rem; }
+  .kb-markdown-body h2 { font-size: 1.3rem; }
+  .kb-markdown-body h3 { font-size: 1.15rem; }
+  .kb-markdown-body h4 { font-size: 1rem; }
+  .kb-markdown-body h5,
+  .kb-markdown-body h6 { font-size: 0.95rem; }
+
+  .kb-markdown-body p { margin: 0.75em 0; }
+
+  .kb-markdown-body a {
+    color: var(--color-text-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .kb-markdown-body ul,
+  .kb-markdown-body ol { margin: 0.75em 0; padding-left: 1.5em; }
+  .kb-markdown-body ul { list-style: disc; }
+  .kb-markdown-body ol { list-style: decimal; }
+  .kb-markdown-body li { margin: 0.25em 0; }
+
+  /* 任务列表：禁用 checkbox + 文字；仅任务列表容器去掉 li 圆点 */
+  .kb-markdown-body ul:has(> li > input[type='checkbox']),
+  .kb-markdown-body ol:has(> li > input[type='checkbox']) { list-style: none; }
+  .kb-markdown-body li > input[type='checkbox'] {
+    margin-right: 0.5em;
+    accent-color: var(--color-primary);
+    vertical-align: -0.15em;
+  }
+  .kb-markdown-body li > ul,
+  .kb-markdown-body li > ol { margin: 0.25em 0; }
+
+  /* 表格 */
+  .kb-markdown-body table {
+    width: 100%;
+    margin: 0.9em 0;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+  .kb-markdown-body th,
+  .kb-markdown-body td {
+    padding: 0.45em 0.7em;
+    border: 1px solid var(--color-border);
+    text-align: left;
+  }
+  .kb-markdown-body th {
+    background-color: var(--color-surface-secondary);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+  }
+  .kb-markdown-body tbody tr:nth-child(even) { background-color: var(--color-surface-hover); }
+  .kb-markdown-body td { color: var(--color-text-secondary); }
+
+  .kb-markdown-body blockquote {
+    margin: 0.75em 0;
+    padding: 0.25em 0 0.25em 0.9em;
+    border-left: 2px solid var(--color-border-strong);
+    color: var(--color-text-secondary);
+  }
+
+  .kb-markdown-body hr {
+    margin: 1.2em 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .kb-markdown-body code {
+    padding: 0.12em 0.36em;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-hover);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875em;
+    color: var(--color-text);
+  }
+
+  .kb-markdown-body pre {
+    margin: 0.9em 0;
+    padding: 0.9em 1em;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-hover);
+  }
+  .kb-markdown-body pre code {
+    padding: 0;
+    background: none;
+    font-size: 0.85em;
+    line-height: 1.6;
+  }
+  .kb-markdown-body .code-block {
+    position: relative;
+  }
+  .kb-markdown-body .code-lang {
+    position: absolute;
+    top: 0.4em;
+    right: 0.7em;
+    font-family: var(--font-mono);
+    font-size: 0.72em;
+    color: var(--color-text-tertiary);
+    text-transform: lowercase;
+  }
+
+  .kb-markdown-body img { max-width: 100%; border-radius: var(--radius-sm); }
+
+  .kb-markdown-body del { color: var(--color-text-tertiary); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   洇墨工具类 —— 放在 @layer 之外（未分层 CSS）。
+   重要：Tailwind 会按 content 扫描裁剪 @layer components 里「未被引用」
+   的类。未分层 CSS 永不被裁剪，且优先级高于所有 @layer 工具类。
+   ══════════════════════════════════════════════════════════════ */
+
+/* 洇渗框：细墨线 + 弥散阴影 + 内缘微光。
+   与旧版 ink-frame（2px 粗硬墨框）的本质区别：边界是"渗出来的" */
+.ink-frame {
+  border: 1px solid var(--color-border);
+  box-shadow:
+    inset 0 1px 0 var(--color-paper-50 / 0.55),
+    var(--shadow);
+  transition: box-shadow var(--duration-normal) var(--ease-bleed),
+              border-color var(--duration-normal) var(--ease-bleed);
+}
+.ink-frame:hover {
+  border-color: var(--color-border-secondary);
+  box-shadow:
+    inset 0 1px 0 var(--color-paper-50 / 0.55),
+    var(--shadow-md);
+}
+
+/* 渗透拓印（选中高亮 / 关键词）：墨在纸背洇出的痕，边缘虚化 */
+.marker {
+  background-color: var(--color-marker);
+  color: var(--color-marker-ink);
+  box-shadow:
+    inset 0 -0.35em 0.6em -0.28em var(--color-marker / 0.75),
+    inset 0 -0.18em 0 0 var(--color-marker / 0.55);
+  border-radius: 0.125em;
+}
+
+/* 洇墨下划线（链接、强调词）：两头渐隐的墨痕 */
+.ink-underline {
+  background-image: linear-gradient(90deg, transparent, var(--color-text-link) 18%, var(--color-text-link) 82%, transparent);
+  background-size: 100% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 96%;
+  text-underline-offset: 3px;
+}
+.ink-underline:hover {
+  background-image: linear-gradient(90deg, transparent, var(--color-primary) 18%, var(--color-primary) 82%, transparent);
+  background-size: 100% 2.5px;
+}
+
+/* 渗透按压：按下时墨渗开——阴影扩大加深（渗入纸面），非位移 */
+.ink-press {
+  transition: transform var(--duration-fast) var(--ease-snappy),
+              box-shadow var(--duration-fast) var(--ease-bleed);
+}
+.ink-press:not(:disabled):active {
+  transform: translateY(0.5px);
+  box-shadow:
+    inset 0 1px 0 var(--color-paper-50 / 0.3),
+    inset 0 0 0 1px var(--color-glint-500 / 0.25),
+    0 0 0 2px var(--color-glint-500 / 0.12),
+    var(--shadow-sm);
+}
+
+/* 骑缝章（结尾时刻）：任务完成时状态栏的朱砂印 */
+.seal-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1em 0.4em;
+  border: 1.5px solid var(--color-glint-600);
+  border-radius: var(--radius-sm);
+  color: var(--color-glint-700);
+  font-family: var(--font-serif);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  transform: rotate(-8deg);
+  animation: seal-stamp-in var(--duration-ink-bleed) var(--ease-bleed) both;
+  box-shadow: inset 0 0 0 1px var(--color-glint-600 / 0.2);
+}
+
+/* 墨晕渗透峰值（选中/跳转时刻的splash层） */
+.ink-bleed-splash {
+  animation: ink-bleed-splash var(--duration-ink-bleed) var(--ease-bleed) both;
+}
