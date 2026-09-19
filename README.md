@@ -86,7 +86,7 @@ npm run typecheck
 
 | 指标 | 数值 |
 |------|------|
-| Vitest | **4 files / 19 tests 全部通过**（2.2 s，仅 `src/**`） |
+| Vitest | **5 files / 30 tests 全部通过**（15.9 s，仅 `src/**`；采集于 2026-09-19 · Windows 11 · Node v24.12.0） |
 | TypeScript typecheck（server/client/main/cli 四套） | **0 error** |
 | 需求/设计文档 | **27** 份 |
 | 关键依赖 | better-sqlite3 · sqlite-vec · sequelize · express · electron · vitest |
