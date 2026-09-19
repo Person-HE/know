@@ -5,20 +5,24 @@ import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 
-import { CliError, EXIT } from './index';
+import { CliError, EXIT } from './exit';
 
 export interface TokenInfo {
   port: number;
   token: string;
 }
 
+/** 数据目录：与服务端 KB_DATA_DIR 语义一致。 */
+export function dataDir(): string {
+  return (
+    process.env.KB_DATA_DIR ??
+    path.join(process.env.APPDATA ?? process.env.LOCALAPPDATA ?? os.homedir(), 'KnowledgeBase')
+  );
+}
+
 /** %DATA%/.token 两行：port / token */
 export function tokenFile(): string {
-  return path.join(
-    process.env.APPDATA ?? process.env.LOCALAPPDATA ?? os.homedir(),
-    'KnowledgeBase',
-    '.token',
-  );
+  return path.join(dataDir(), '.token');
 }
 
 /** 读取 .token 文件；不存在返回 null（调用方据此 exit 3）。 */
@@ -94,20 +98,29 @@ function unwrap(body: string): unknown {
   }
 }
 
+export interface ApiResponse {
+  status: number;
+  data: unknown;
+  raw: string;
+}
+
 export interface ApiClient {
   port: number;
   token: string;
   /** 带鉴权的 API 调用（自动加 /api/v1 前缀与 X-KB-Local-Token），解析统一包装并映射退出码。 */
-  api(method: string, apiPath: string, body?: unknown): Promise<{ status: number; data: unknown; raw: string }>;
+  api(method: string, apiPath: string, body?: unknown): Promise<ApiResponse>;
+  /** 无鉴权内部路由（/internal/*）。 */
+  internal(method: string, apiPath: string, body?: unknown): Promise<ApiResponse>;
 }
 
-/** 探活 /internal/health（无鉴权）。 */
-export async function healthProbe(port: number): Promise<{ ok: boolean; apiVersion?: string }> {
+/** 探活 /internal/health（无鉴权）。兼容包络与裸 HealthDto 两种形态。 */
+export async function healthProbe(port: number): Promise<{ ok: boolean; apiVersion?: string; body?: unknown }> {
   try {
     const r = await request(port, undefined, 'GET', '/internal/health', undefined, 10_000);
     if (r.status !== 200) return { ok: false };
-    const parsed = unwrap(r.body) as { apiVersion?: string };
-    return { ok: true, apiVersion: parsed?.apiVersion };
+    const parsed = unwrap(r.body) as { apiVersion?: string; data?: { apiVersion?: string } };
+    const apiVersion = parsed?.apiVersion ?? parsed?.data?.apiVersion;
+    return { ok: true, apiVersion, body: parsed };
   } catch {
     return { ok: false };
   }
@@ -120,12 +133,11 @@ export async function healthProbe(port: number): Promise<{ ok: boolean; apiVersi
 export async function createClient(needApiVersion = 'v1'): Promise<ApiClient | { exit: number; msg: string }> {
   const tokenInfo = readToken();
   if (!tokenInfo) {
-    return { exit: EXIT.SERVICE_UNAVAILABLE, msg: '应用未启动（缺少令牌文件）' };
+    return { exit: EXIT.SERVICE_UNAVAILABLE, msg: `应用未启动（缺少令牌文件 ${tokenFile()}）` };
   }
 
   const h = await healthProbe(tokenInfo.port);
   if (!h.ok) {
-    // 陈旧令牌文件：应用未运行 → 提示并返回 exit 3
     return { exit: EXIT.SERVICE_UNAVAILABLE, msg: `本地服务未启动（127.0.0.1:${tokenInfo.port}）` };
   }
   if (needApiVersion && h.apiVersion && h.apiVersion !== needApiVersion) {
@@ -142,6 +154,15 @@ export async function createClient(needApiVersion = 'v1'): Promise<ApiClient | {
       const res = await request(tokenInfo.port, tokenInfo.token, method, `/api/v1${apiPath}`, body);
       const parsed = unwrap(res.body);
       if (res.status !== 200 && res.status !== 201 && res.status !== 202) {
+        const code = (parsed as { code?: string })?.code;
+        throw new CliError(mapServerCode(code, res.status), describeFailure(code, parsed, res.status));
+      }
+      return { status: res.status, data: parsed, raw: res.body };
+    },
+    async internal(method, apiPath, body) {
+      const res = await request(tokenInfo.port, tokenInfo.token, method, `/internal${apiPath}`, body);
+      const parsed = unwrap(res.body);
+      if (res.status < 200 || res.status >= 300) {
         const code = (parsed as { code?: string })?.code;
         throw new CliError(mapServerCode(code, res.status), describeFailure(code, parsed, res.status));
       }
@@ -169,18 +190,25 @@ export async function watchProgress(
   client: ApiClient,
   taskId: string,
   opts: { watch: boolean },
-): Promise<void> {
-  if (!opts.watch) return;
+): Promise<{ progressPct?: number; status?: string; payload?: unknown }> {
+  if (!opts.watch) return {};
   const url = `/tasks/progress/${encodeURIComponent(taskId)}`;
+  let last: { progressPct?: number; status?: string; payload?: unknown } = {};
   for (;;) {
     const res = await client.api('GET', url).catch(() => null);
     if (res) {
-      const d = res.data as { progressPct?: number; status?: string };
-      const text = typeof d?.progressPct === 'number' ? `${d.progressPct}%` : '?';
+      const envelope = res.data as { data?: { progressPct?: number; status?: string } };
+      const d = envelope?.data ?? (res.data as { progressPct?: number; status?: string });
+      last = {
+        progressPct: typeof d?.progressPct === 'number' ? d.progressPct : undefined,
+        status: d?.status,
+        payload: d,
+      };
+      const text = typeof last.progressPct === 'number' ? `${last.progressPct}%` : '?';
       process.stdout.write(`\r${text}`);
-      if (d?.status && d.status !== 'running' && d.status !== 'queued' && d.status !== 'paused') {
-        process.stdout.write('\n');
-        return;
+      if (last.status && last.status !== 'running' && last.status !== 'queued' && last.status !== 'paused') {
+        process.stdout.write(` status=${last.status}\n`);
+        return last;
       }
     }
     await new Promise((r) => setTimeout(r, 1000));

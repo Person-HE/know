@@ -3,8 +3,8 @@
 - **测试日期**：2026-08-29 08:20 – 09:30 GMT+8
 - **测试方式**：真实浏览器自动化（agent-browser 驱动 Chromium，模拟真人点击/输入/导航），**非脚本断言**
 - **测试入口**：`http://localhost:5180`（Vite dev；代理 `/api` + `/internal` → 后端 `127.0.0.1:3800`）
-- **被测对象**：`D:\project\Know\kb-tool`
-- **AI API 配置**（按指定硬编码）：BaseURL 待说明见缺陷 #35；Model `agnes-2.5-flash`；Key `[REDACTED-AGNES-KEY-3]`
+- **被测对象**：`kb-tool`（本仓库根目录）
+- **AI API 配置**：BaseURL 待说明见缺陷 #35；Model `agnes-2.5-flash`；Key 由本地密钥文件注入（不入库）
 - **链路验证手段**：每条用例均通过浏览器实际操作触发，并用 HAR 抓包 + 后端 pino 日志双向核对「请求是否正确发出 → 后端是否正确处理 → 响应是否正确返回 → 前端是否正确渲染」
 
 ---

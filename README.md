@@ -41,7 +41,17 @@ npm run build:client
 npm start                # 本地服务
 npm run desktop          # 全量构建 + Electron
 npm run cli -- --help
+npm run cli -- commands --json
 ```
+
+## CLI（外部程序 / AI）
+
+`kb` CLI 覆盖后端全部业务能力（系统/知识库/文档/AI 问答/图谱/任务/草稿/画像/认知/个人蒸馏）。
+
+- **机器可读目录**：`kb commands --json`
+- **完整参数说明**：[kb-tool/docs/CLI.md](kb-tool/docs/CLI.md)
+- **帮助**：`kb help` / `kb help doc list` / `kb <cmd> --help`
+- **退出码**：0 成功 / 1 通用 / 2 参数 / 3 服务未启动 / 4 版本不兼容 / 5 权限 / 6 超时
 
 ## 目录
 
