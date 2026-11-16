@@ -1,0 +1,49 @@
+{
+  "frozenAt": "2026-11-12T11:36:27",
+  "root": "D:\\projects\\SystemSOP\\Know",
+  "purpose": "前端全面重写 v2 的可回滚基线 + 契约回归基准",
+  "frontContractCount": 77,
+  "backRouteCount": 96,
+  "contractMissingCount": 0,
+  "contractMissing": [],
+  "e2eNavCount": 8,
+  "backupDirs": [
+    "src-client",
+    "src-renderer",
+    "src-cli",
+    "archive",
+    "recover_python",
+    "src-know_rag",
+    "dist-client"
+  ],
+  "backupFiles": [
+    "mock_backend.py",
+    "index.html",
+    "package.json",
+    "tailwind.config.ts",
+    "vite.config.ts",
+    "tsconfig.json",
+    "tsconfig.client.json",
+    "tsconfig.main.json",
+    "tsconfig.renderer.json",
+    "tsconfig.cli.json",
+    "contract_diff.py",
+    "e2e-desktop.cjs",
+    "drive-cdp.cjs",
+    "drive-electron.cjs",
+    "desktop.html",
+    "simple-main.js",
+    "launch-know.cmd",
+    "src-main-index.ts",
+    "src-preload-index.ts"
+  ],
+  "keyFileSha256Prefix": {
+    "src/client/shared/api/client.ts": "4a538b78730eef6a",
+    "src/client/app/layout/AppShell.tsx": "ebbf3009e874cffe",
+    "know-rag/src/know_rag/api/v1.py": "9870210c3a493969",
+    "know-rag/src/know_rag/api/main.py": "6c58290806435e71",
+    "know-rag/src/know_rag/config.py": "404b65ff3742eb08",
+    "e2e-desktop.cjs": "2473af48fe6c4fa5"
+  },
+  "note": "契约口径与 contract_diff.py 一致；原生 /ask、/ask/stream 属 main.py，不在 /api/v1 计数内。"
+}

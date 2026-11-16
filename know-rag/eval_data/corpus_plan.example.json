@@ -1,0 +1,17 @@
+{
+  "kb_id": 1,
+  "min_bytes": 2000,
+  "prune": true,
+  "_comment": [
+    "把本文件复制成 data/corpus_plan.json，再把 path 换成自己机器上的真实目录。",
+    "tier 决定报表分组：主集指标只认 L1，L3/L4 单独看，别混算。",
+    "路径不进仓库（data/ 在 .gitignore 里），仓库只留这份形态示例。"
+  ],
+  "roots": [
+    { "tier": "L1-个人认知", "label": "个人知识库", "path": "C:\\Users\\<你>\\AppData\\Roaming\\KnowledgeBase\\个人知识库" },
+    { "tier": "L2-内容与流程", "label": "MediaSOP-docs", "path": "D:\\project\\<你>\\MediaSOP-Electron\\docs" },
+    { "tier": "L2-内容与流程", "label": "material-output", "path": "D:\\project\\<你>\\material\\output" },
+    { "tier": "L3-工程写作", "label": "Know-docs", "path": "D:\\project\\<你>\\Know\\docs" },
+    { "tier": "L4-协作账本", "label": "workbuddy", "path": "D:\\project\\<你>\\MediaSOP-Electron\\.workbuddy" }
+  ]
+}

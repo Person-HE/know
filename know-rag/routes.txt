@@ -1,0 +1,22 @@
+﻿All routes loaded OK
+Routes:
+  GET /openapi.json
+  GET /docs
+  GET /docs/oauth2-redirect
+  GET /redoc
+  GET /health
+  GET /api/dashboard
+  GET /api/projects
+  GET /api/tasks
+  GET /api/tasks/{task_id}
+  GET /api/notes
+  GET /api/issues
+  GET /api/course
+  GET /api/interviews
+  GET /api/settings
+  PUT /api/settings
+  GET /api/workspace
+  GET /api/source/tree
+  GET /api/system
+  POST /ask
+  POST /ask/stream

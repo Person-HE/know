@@ -1,0 +1,485 @@
+{
+  "count": 96,
+  "items": [
+    {
+      "method": "DELETE",
+      "path": "/cognitions/{}",
+      "router": "v1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/documents/{}",
+      "router": "v1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/knowledge-bases/{}",
+      "router": "v1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/knowledge-bases/{}/graph/edges/{}",
+      "router": "v1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/system-nodes/evidence/{}",
+      "router": "v1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/system-nodes/links/{}",
+      "router": "v1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/system-nodes/{}",
+      "router": "v1"
+    },
+    {
+      "method": "DELETE",
+      "path": "/{}",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/bootstrap",
+      "router": "internal"
+    },
+    {
+      "method": "GET",
+      "path": "/cognitions",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/cognitive-system/graph",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/documents/{}/content",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/documents/{}/preview",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts/pending-count",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts/{}",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts/{}/diff",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts/{}/diff/{}/inline",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "router": "internal"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/chat/sessions",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/chat/sessions/{}/messages",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/documents",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/graph",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/graph/export",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/tree",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/ollama-status",
+      "router": "internal"
+    },
+    {
+      "method": "GET",
+      "path": "/profile",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/profile/coverage",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/profile/topics",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/system-nodes",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/system-nodes/conflicts",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/system-nodes/graph",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/system-nodes/{}",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/system/disk",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/system/settings",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/task-health",
+      "router": "internal"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/progress/{}",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/{}",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/{}/progress",
+      "router": "v1"
+    },
+    {
+      "method": "GET",
+      "path": "/{}",
+      "router": "v1"
+    },
+    {
+      "method": "PATCH",
+      "path": "/knowledge-bases/{}/graph/edges",
+      "router": "v1"
+    },
+    {
+      "method": "PATCH",
+      "path": "/{}",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/ai/cost-estimate",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/capture",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/cluster",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/draft/{}",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/draft/{}/confirm",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/draft/{}/reject",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/refine",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/drafts",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/drafts/{}/confirm",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/drafts/{}/reject",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/ask",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/chat/sessions",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/distill",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/documents",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/graph",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/imports",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/scan",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/personal-distill/distill",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/personal-distill/import",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/personal-distill/scan",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/cognitions/{}/answer",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/onboarding/round",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/onboarding/start",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/topics",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/topics/{}/merge",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/profile:onboarding:finalize",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/profile:onboarding:reset",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/generate",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/merge",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/{}/confirm",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/{}/evidence",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/{}/links",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}/cancel",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}/pause",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}/resume",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}/retry",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}:cancel",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}:pause",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}:resume",
+      "router": "v1"
+    },
+    {
+      "method": "POST",
+      "path": "/{}",
+      "router": "v1"
+    },
+    {
+      "method": "PUT",
+      "path": "/documents/{}/content",
+      "router": "v1"
+    },
+    {
+      "method": "PUT",
+      "path": "/knowledge-bases/{}",
+      "router": "v1"
+    },
+    {
+      "method": "PUT",
+      "path": "/knowledge-bases/{}/readonly",
+      "router": "v1"
+    },
+    {
+      "method": "PUT",
+      "path": "/profile/tags",
+      "router": "v1"
+    },
+    {
+      "method": "PUT",
+      "path": "/system-nodes/{}",
+      "router": "v1"
+    },
+    {
+      "method": "PUT",
+      "path": "/system/settings",
+      "router": "v1"
+    },
+    {
+      "method": "PUT",
+      "path": "/{}",
+      "router": "v1"
+    }
+  ]
+}

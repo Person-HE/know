@@ -1,0 +1,2 @@
+import{j as t,m as r}from"./index-CNU0vTuR.js";function l({title:x,description:e,action:a,icon:s,className:m}){return t.jsxs("div",{className:r("flex h-full min-h-[200px] flex-col items-center justify-center gap-3 px-6 text-center",m),children:[s&&t.jsx("div",{className:"text-text-muted",children:s}),t.jsx("h3",{className:"text-h4 text-text-secondary",children:x}),e&&t.jsx("p",{className:"max-w-sm text-body-sm text-text-tertiary",children:e}),a]})}export{l as E};
+//# sourceMappingURL=EmptyState-007FRow6.js.map

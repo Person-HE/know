@@ -1,0 +1,523 @@
+/* ══════════════════════════════════════════════════════════════
+   冻融裂隙 · 工具类
+   边界是冻缝：1px 锐利 + 内描边；状态变化是相变，不是百分比乱跳
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── label-mono · 监测站刻度标签 ─────────────────────────────────── */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── panel-edge · 冰板边：1px 霜缝 + 左缘熔痕可选 ────────────────── */
+.panel-edge {
+  border: 1px solid var(--color-border);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.35),
+    0 1px 2px oklch(0.2 0.02 218 / 0.04);
+}
+.dark .panel-edge {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.04),
+    0 1px 2px oklch(0 0 0 / 0.25);
+}
+
+.panel-edge-accent {
+  border-left: 2px solid var(--color-primary);
+}
+
+/* ── section-crack · 区块分隔：细裂线 ────────────────────────────── */
+.section-crack {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-seam) 12%,
+    var(--color-seam) 88%,
+    transparent
+  );
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  height: 1px;
+}
+
+/* ── seam-line · 1px 内嵌霜边 ──────────────────────────────────────
+   面板交界的冻缝：内描边，不是外框 */
+.seam-line {
+  box-shadow:
+    inset 0 0 0 1px var(--color-seam),
+    inset 0 1px 0 oklch(1 0 0 / 0.35);
+}
+
+.dark .seam-line {
+  box-shadow:
+    inset 0 0 0 1px var(--color-seam),
+    inset 0 1px 0 oklch(1 0 0 / 0.06);
+}
+
+/* 底边冻缝（分隔条） */
+.seam-line-b {
+  box-shadow: inset 0 -1px 0 var(--color-seam);
+}
+
+.seam-line-t {
+  box-shadow: inset 0 1px 0 var(--color-seam);
+}
+
+.seam-line-r {
+  box-shadow: inset -1px 0 0 var(--color-seam);
+}
+
+.seam-line-l {
+  box-shadow: inset 1px 0 0 var(--color-seam);
+}
+
+/* ── frost-panel · 冰面浮层 ────────────────────────────────────────
+   表面 + 多层冷阴影 + 内高光 */
+.frost-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 oklch(1 0 0 / 0.55),
+    inset 0 0 0 1px oklch(0.882 0.012 210 / 0.35);
+}
+
+.dark .frost-panel {
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 oklch(1 0 0 / 0.05),
+    inset 0 0 0 1px oklch(0.9 0.01 210 / 0.06);
+}
+
+.frost-panel-raised {
+  background-color: var(--color-surface-raised);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 oklch(1 0 0 / 0.55),
+    inset 0 0 0 1px oklch(0.882 0.012 210 / 0.4);
+}
+
+/* ── grain-overlay · 冰晶噪点 6% ───────────────────────────────────
+   依赖 index.html 中的 #ice-grain SVG filter */
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: url(#ice-grain);
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  border-radius: inherit;
+}
+
+/* ── crack-grid · 裂隙网格底纹 ─────────────────────────────────────
+   极淡的交叉裂纹，暗示永久冻土的结构 */
+.crack-grid {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(100% - 1px),
+      var(--color-seam) calc(100% - 1px)
+    ),
+    linear-gradient(
+      0deg,
+      transparent 0,
+      transparent calc(100% - 1px),
+      var(--color-seam) calc(100% - 1px)
+    );
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  opacity: 1;
+}
+
+.dark .crack-grid {
+  opacity: 0.55;
+}
+
+/* 更细密的裂隙（侧栏/画布） */
+.crack-grid-dense {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(100% - 1px),
+      color-mix(in oklab, var(--color-seam) 55%, transparent) calc(100% - 1px)
+    ),
+    linear-gradient(
+      0deg,
+      transparent 0,
+      transparent calc(100% - 1px),
+      color-mix(in oklab, var(--color-seam) 55%, transparent) calc(100% - 1px)
+    );
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* ── freeze-badge · 冻结徽章 ───────────────────────────────────────
+   待解冻/冻结中的冷态标记 */
+.freeze-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.freeze-badge::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-info);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-info) 25%, transparent);
+}
+
+.freeze-badge-active {
+  border-color: color-mix(in oklab, var(--color-primary) 45%, var(--color-border));
+  color: var(--color-primary);
+}
+
+.freeze-badge-active::before {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-primary) 30%, transparent);
+  animation: freeze-pulse 1.8s var(--ease-default) infinite;
+}
+
+.freeze-badge-done {
+  border-color: color-mix(in oklab, var(--color-success) 40%, var(--color-border));
+  color: var(--color-success);
+}
+
+.freeze-badge-done::before {
+  background-color: var(--color-success);
+  box-shadow: none;
+  animation: none;
+}
+
+.freeze-badge-error {
+  border-color: color-mix(in oklab, var(--color-error) 40%, var(--color-border));
+  color: var(--color-error);
+}
+
+.freeze-badge-error::before {
+  background-color: var(--color-error);
+  box-shadow: none;
+  animation: none;
+}
+
+/* ── feed-pointer · 冻融仪进给指针 ─────────────────────────────────
+   状态栏进度针：idle 时微颤，running 时沿轨道进给 */
+.feed-pointer {
+  --feed-pct: 0%;
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-tertiary);
+  overflow: visible;
+}
+
+.feed-pointer-track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-tertiary),
+    var(--color-ice-200, var(--color-bg-tertiary))
+  );
+  box-shadow: inset 0 0 0 1px var(--color-seam);
+}
+
+.feed-pointer-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--feed-pct);
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-400),
+    var(--color-primary)
+  );
+  box-shadow: 0 0 6px color-mix(in oklab, var(--color-primary) 45%, transparent);
+  transition: width var(--duration-hydraulic) var(--ease-feed);
+}
+
+.feed-pointer-needle {
+  position: absolute;
+  top: 50%;
+  left: var(--feed-pct);
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background-color: var(--color-primary);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-primary) 50%, transparent),
+    0 0 8px color-mix(in oklab, var(--color-primary) 55%, transparent);
+  transform: translate(-50%, -50%);
+  transition: left var(--duration-hydraulic) var(--ease-feed);
+}
+
+/* idle：指针微颤，像冻土在呼吸 */
+.feed-pointer-idle .feed-pointer-needle {
+  animation: feed-idle 3.2s var(--ease-default) infinite;
+}
+
+.feed-pointer-idle .feed-pointer-fill {
+  width: 12%;
+  opacity: 0.45;
+  animation: feed-idle-fill 3.2s var(--ease-default) infinite;
+}
+
+/* indeterminate：进给条滑扫 */
+.feed-pointer-indeterminate .feed-pointer-fill {
+  width: 35%;
+  animation: feed-sweep 1.4s var(--ease-feed) infinite;
+}
+
+.feed-pointer-indeterminate .feed-pointer-needle {
+  animation: feed-sweep-needle 1.4s var(--ease-feed) infinite;
+}
+
+.feed-pointer-error .feed-pointer-fill {
+  background: linear-gradient(90deg, var(--color-error-400), var(--color-error));
+  box-shadow: 0 0 6px color-mix(in oklab, var(--color-error) 45%, transparent);
+}
+
+.feed-pointer-error .feed-pointer-needle {
+  background-color: var(--color-error);
+}
+
+@keyframes feed-idle {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-1px);
+    opacity: 1;
+  }
+}
+
+@keyframes feed-idle-fill {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes feed-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes feed-sweep-needle {
+  0% {
+    left: 0%;
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0.4;
+  }
+}
+
+@keyframes freeze-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-primary) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 12%, transparent);
+  }
+}
+
+/* ── 骑缝章 · 任务收尾印 ─────────────────────────────────────────── */
+.seal-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1em 0.4em;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  transform: rotate(-8deg);
+  animation: seal-stamp-in var(--duration-hydraulic) var(--ease-out-back) both;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 20%, transparent);
+}
+
+@keyframes seal-stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.6);
+  }
+  55% {
+    opacity: 0.92;
+    transform: rotate(-8deg) scale(0.94);
+  }
+  100% {
+    opacity: 0.85;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+/* ── 文本语意 ────────────────────────────────────────────────────── */
+.text-code {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ── 滚动条工具类（局部覆盖） ────────────────────────────────────── */
+.kb-scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-300) transparent;
+}
+
+.dark .kb-scrollbar-thin {
+  scrollbar-color: var(--color-neutral-600) transparent;
+}
+
+.kb-scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.kb-scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kb-scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--color-neutral-300);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+
+.dark .kb-scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--color-neutral-600);
+}
+
+.kb-scrollbar-none {
+  scrollbar-width: none;
+}
+
+.kb-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* SVG 噪点定义容器（index.html 中的 .grain-def） */
+svg.grain-def {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ── SelectionLight · 墨晕渗透（冻融 tokens：melt 作朱砂） ─────────── */
+@keyframes selection-trace {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes comet-travel {
+  0%   { offset-distance: 0%;   opacity: 0; }
+  8%   { offset-distance: 0%;   opacity: 1; }
+  82%  { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes ink-bleed-splash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  18% {
+    opacity: 0.85;
+    transform: scale(0.55);
+  }
+  55% {
+    opacity: 0.55;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes ink-soak-target {
+  0% {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--color-melt-500, var(--color-primary)) 70%, transparent),
+      inset 0 0 24px color-mix(in oklab, var(--color-melt-500, var(--color-primary)) 30%, transparent);
+  }
+  40% {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--color-melt-500, var(--color-primary)) 50%, transparent),
+      inset 0 0 48px color-mix(in oklab, var(--color-melt-500, var(--color-primary)) 22%, transparent);
+  }
+  100% {
+    box-shadow:
+      inset 0 0 0 1px transparent,
+      inset 0 0 0 transparent;
+  }
+}
+
+.ink-bleed-splash {
+  animation: ink-bleed-splash var(--duration-ink-bleed, 800ms) var(--ease-bleed) both;
+}
+
+/* 墨环（导航图腾）：内渗描边，冻缝锐角 */
+.light-ring {
+  border-radius: var(--radius-full);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border),
+    inset 0 1px 2px oklch(1 0 0 / 0.45),
+    var(--shadow-sm);
+}
+
+.dark .light-ring {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-border) 70%, transparent),
+    inset 0 1px 2px oklch(1 0 0 / 0.06),
+    var(--shadow-sm);
+}

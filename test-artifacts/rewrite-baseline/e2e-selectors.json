@@ -1,0 +1,112 @@
+{
+  "nav": [
+    {
+      "title": "工作台",
+      "route": "/workspace"
+    },
+    {
+      "title": "图谱",
+      "route": "/graph"
+    },
+    {
+      "title": "问答",
+      "route": "/chat"
+    },
+    {
+      "title": "草稿",
+      "route": "/drafts"
+    },
+    {
+      "title": "蒸馏",
+      "route": "/personal-distill"
+    },
+    {
+      "title": "认知体系",
+      "route": "/cognitive-system"
+    },
+    {
+      "title": "设置",
+      "route": "/settings"
+    },
+    {
+      "title": "个人画像",
+      "route": "/profile"
+    }
+  ],
+  "title_selectors": [
+    "个人画像",
+    "图谱",
+    "工作台",
+    "草稿",
+    "蒸馏",
+    "认知体系",
+    "设置",
+    "问答"
+  ],
+  "placeholder_selectors": [
+    "api.openai.com",
+    "新主题名",
+    "研究笔记",
+    "输入命令",
+    "输入新标签",
+    "过滤文件"
+  ],
+  "data_testid_selectors": [
+    "kb-graph-canvas"
+  ],
+  "data_attribute_selectors": [
+    "data-command-palette",
+    "data-select-path",
+    "data-testid"
+  ],
+  "role_selectors": [
+    "button",
+    "switch"
+  ],
+  "aria_attribute_selectors": [
+    "label"
+  ],
+  "click_text_targets": [
+    "主题册",
+    "保存",
+    "保存名称",
+    "全选",
+    "冻土样方·技术笔记",
+    "创建",
+    "开始蒸馏",
+    "扫描来源",
+    "拒绝",
+    "提交",
+    "新会话",
+    "新建",
+    "新建样方",
+    "标签管理",
+    "沉淀记录",
+    "沉淀进个人知识库",
+    "添加",
+    "确认删除",
+    "确认覆盖",
+    "返回列表",
+    "重新采样剖面"
+  ],
+  "wait_text_targets": [
+    "冻土样方",
+    "新建样方"
+  ],
+  "raw_critical": [
+    "[title=\"工作台\"]",
+    "[aria-label=\"展开文件树\"]",
+    "[data-select-path=\"notes/architecture.md\"]",
+    "input[placeholder*=\"过滤文件\"]",
+    "input[placeholder*=\"api.openai.com\"]",
+    "input[placeholder*=\"输入新标签\"]",
+    "input[placeholder*=\"新主题名\"]",
+    "input[placeholder*=\"输入命令\"]",
+    "input[placeholder*=\"研究笔记\"]",
+    "[role=\"switch\"]",
+    "textarea",
+    "[data-testid=\"kb-graph-canvas\"]",
+    "[data-sonner-toast] [data-close-button]",
+    "main iframe"
+  ]
+}

@@ -1,0 +1,115 @@
+[project]
+name = "know-rag"
+version = "0.1.0"
+description = "Know 私有文档 RAG 服务：混合检索 + 精排 + 上下文预算 + Agent harness（Python 版，TS 版 kb-tool 的第二实现）"
+readme = "README.md"
+authors = [{ name = "person-he" }]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.143.1",
+    "httpx>=0.28.1",
+    "jieba>=0.42",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16.0",
+    "python-multipart>=0.0.33",
+    "sqlite-vec>=0.1.9",
+    "structlog>=26.1.0",
+    "tiktoken>=0.8",
+    "uvicorn[standard]>=0.54.0",
+    # 桌面端 /api/v1 真实能力所需（阶段 0~1）
+    "cryptography>=45",       # app_settings 密钥静态加密（AES-256-GCM）
+    "pypdf>=6",               # PDF 逐页正文提取
+    "python-docx>=1.1",       # DOCX 段落/标题/表格提取
+    "markdown>=3.8",          # 文档预览真实渲染（缺库时降级为纯文本）
+]
+
+# torch 的 GPU 版轮子不走 PyPI（PyPI 的 win 轮子是 CPU 版），走官方 cu124 索引。
+# explicit=true：这个索引只服务 [tool.uv.sources] 里指名来的包，不做全局回退。
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+
+[project.scripts]
+# 入口是 CLI 而不是 api.main:run。写错成 run 的后果本机实测过：
+# `know-rag check` 不跑 gate，而是静静把 uvicorn 拉起来（一个不会报错的错命令）。
+know-rag = "know_rag.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.15,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# src 布局；包名 know_rag 带下划线，勿改（项目名 know-rag 带连字符，两者不同是 PEP 427 惯例）
+module-root = "src"
+module-name = "know_rag"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["know_rag"]
+# TS 版靠 strict + noUncheckedIndexedAccess + exactOptionalPropertyTypes 撑住类型纪律，
+# Python 版对应的就是下面这三条。丢掉它们等于把唯一的架构优势还回去（见 03 手册阶段 0 gate 3）。
+warn_unused_ignores = true
+warn_return_any = true
+disallow_any_generics = true
+no_implicit_optional = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+# sqlite-vec 没带 py.typed（0.1.9）。它只暴露三个入口：load / loadable_path / serialize_float32，
+# 都在 store/sqlite_vec.py 一处被包掉，别的文件碰不到它——所以只对这个模块豁免缺 stub，
+# 而不是全局 ignore_missing_imports。
+module = "sqlite_vec"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# jieba 同样没带 py.typed。它的使用收敛在 retrieval/bm25.py 的 tokenize 一处。
+module = "jieba"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# FlagEmbedding 亦无类型信息。使用收敛在 retrieval/rerank.py 的 _load_sync 一处
+# （延迟导入：torch 不可用时其余代码路径不受牵连）。
+module = "FlagEmbedding"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# tiktoken 无 py.typed。使用收敛在 context/tokens.py 的 _encoding 一处，
+# 且带「不可用即退回估算」的降级分支，类型只在那里出现。
+module = "tiktoken"
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM", "RUF"]
+ignore = [
+    "B008",    # FastAPI 依赖注入惯用 Form()/Query() 作默认值
+    "RUF001",  # 以下三条都是「中文注释里的全角标点被当成歧义字符」。
+    "RUF002",  # 本项目注释与文档刻意用中文（面向中文面试与复盘），
+    "RUF003",  # 关掉这三条比把 281 条噪声逐个改半角更诚实——但字符串字面量里的歧义仍由 E/F 类兜住。
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q --strict-markers"
+markers = [
+    "requires_ollama: 需要本机 Ollama 服务在跑（make test 默认全跑；无 Ollama 时用 -m 'not requires_ollama'，不得静默跳过还宣称全绿）",
+]

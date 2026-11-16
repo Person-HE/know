@@ -1,0 +1,68 @@
+{
+  "scannedAt": "2026-11-16T00:52:20+00:00",
+  "recordCount": 59,
+  "tools": {
+    "workbuddy": {
+      "hits": 2494,
+      "parseErrors": 6,
+      "yieldTier": "high",
+      "expectedTier": "high",
+      "signalFileCount": 90,
+      "roots": [
+        "D:\\SoftData\\WorkBuddy"
+      ]
+    },
+    "trae": {
+      "hits": 1603,
+      "parseErrors": 0,
+      "yieldTier": "high",
+      "expectedTier": "high-medium",
+      "signalFileCount": 33,
+      "roots": [
+        "C:\\Users\\LENOVO\\.trae-cn"
+      ]
+    },
+    "qoder": {
+      "hits": 33,
+      "parseErrors": 0,
+      "yieldTier": "medium",
+      "expectedTier": "medium-low",
+      "signalFileCount": 0,
+      "roots": [
+        "C:\\Users\\LENOVO\\AppData\\Roaming\\com.qoder.app.stable"
+      ]
+    },
+    "doubao": {
+      "hits": 2480,
+      "parseErrors": 20,
+      "yieldTier": "high",
+      "expectedTier": "low-medium",
+      "signalFileCount": 527,
+      "roots": [
+        "C:\\Users\\LENOVO\\AppData\\Local\\Doubao"
+      ]
+    },
+    "minimax": {
+      "hits": 583,
+      "parseErrors": 0,
+      "yieldTier": "high",
+      "expectedTier": "low",
+      "signalFileCount": 0,
+      "roots": [
+        "C:\\Users\\LENOVO\\.minimax"
+      ]
+    },
+    "opencode": {
+      "hits": 56,
+      "parseErrors": 0,
+      "yieldTier": "medium",
+      "expectedTier": "low",
+      "signalFileCount": 0,
+      "roots": [
+        "C:\\Users\\LENOVO\\.cache\\opencode",
+        "C:\\Users\\LENOVO\\.local\\share\\opencode",
+        "C:\\Users\\LENOVO\\.config\\opencode"
+      ]
+    }
+  }
+}

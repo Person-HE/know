@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-pack/
+build/
+build-assets/
+*.tsbuildinfo
+
+# App runtime data
+kb-data/
+nul
+.becheck.tmp
+
+# Local runtime / archive
+.archive-legacy/
+.workbuddy/
+.know-data/
+data/
+*.db
+*.sqlite
+
+# Logs
+*.log
+
+# Env / secrets
+.env
+.env.*
+local_secrets.py
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# WebManager 自动补充：防止把依赖产物和本机密钥提交进仓库
+release/
+*.vault
+credentials*.json
+.venv/
+__pycache__/

@@ -1,0 +1,2 @@
+import{j as a,m as o}from"./index-CNU0vTuR.js";function d({value:e,indeterminate:r,error:i,className:l}){const s=Math.max(0,Math.min(100,e??0));return a.jsx("div",{className:o("h-1 w-full overflow-hidden rounded-full bg-ice-200",l),role:"progressbar","aria-valuenow":r?void 0:s,children:a.jsx("div",{className:o("h-full transition-[width] duration-mid ease-feed",i?"bg-error":"bg-melt-500",r&&"w-1/3 animate-pulse"),style:r?void 0:{width:`${s}%`}})})}export{d as P};
+//# sourceMappingURL=ProgressBar-D7chg0jR.js.map

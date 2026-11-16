@@ -1,0 +1,2 @@
+import{q as a}from"./index-CNU0vTuR.js";const n={health:async()=>{const t=window.kbBridge?window.kbBridge.bootstrapUrl.replace(/\/internal\/bootstrap$/,"/internal"):"/internal";return(await a.get("/health",{baseURL:t})).data.data},getSettings:async()=>(await a.get("/system/settings")).data.data,updateSettings:async t=>(await a.put("/system/settings",{items:t})).data.data,getDiskInfo:async()=>(await a.get("/system/disk")).data.data};export{n as s};
+//# sourceMappingURL=system-e3h6LyMN.js.map

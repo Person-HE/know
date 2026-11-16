@@ -1,0 +1,390 @@
+{
+  "count": 77,
+  "items": [
+    {
+      "method": "DELETE",
+      "path": "/cognitions/{}",
+      "site": "src/client/shared/api/profile.ts:122"
+    },
+    {
+      "method": "DELETE",
+      "path": "/knowledge-bases/{}",
+      "site": "src/client/shared/api/kb.ts:42"
+    },
+    {
+      "method": "DELETE",
+      "path": "/knowledge-bases/{}/graph/edges/{}",
+      "site": "src/client/shared/api/graph.ts:41"
+    },
+    {
+      "method": "DELETE",
+      "path": "/system-nodes/evidence/{}",
+      "site": "src/client/shared/api/systemNode.ts:128"
+    },
+    {
+      "method": "DELETE",
+      "path": "/system-nodes/links/{}",
+      "site": "src/client/shared/api/systemNode.ts:138"
+    },
+    {
+      "method": "DELETE",
+      "path": "/system-nodes/{}",
+      "site": "src/client/shared/api/systemNode.ts:97"
+    },
+    {
+      "method": "GET",
+      "path": "/cognitions",
+      "site": "src/client/shared/api/profile.ts:111"
+    },
+    {
+      "method": "GET",
+      "path": "/documents/{}/content",
+      "site": "src/client/shared/api/documents.tsx:74"
+    },
+    {
+      "method": "GET",
+      "path": "/documents/{}/preview",
+      "site": "src/client/shared/api/documents.tsx:54"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts",
+      "site": "src/client/shared/api/drafts.ts:55"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts/pending-count",
+      "site": "src/client/shared/api/drafts.ts:88"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts/{}",
+      "site": "src/client/shared/api/drafts.ts:60"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts/{}/diff",
+      "site": "src/client/shared/api/drafts.ts:78"
+    },
+    {
+      "method": "GET",
+      "path": "/drafts/{}/diff/{}/inline",
+      "site": "src/client/shared/api/drafts.ts:83"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "site": "src/client/shared/api/system.ts:29"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases",
+      "site": "src/client/shared/api/kb.ts:22"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}",
+      "site": "src/client/shared/api/kb.ts:27"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/chat/sessions/{}/messages",
+      "site": "src/client/shared/api/ai.ts:109"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/documents",
+      "site": "src/client/shared/api/documents.tsx:50"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/graph",
+      "site": "src/client/shared/api/graph.ts:27"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/graph/export",
+      "site": "src/client/shared/api/graph.ts:46"
+    },
+    {
+      "method": "GET",
+      "path": "/knowledge-bases/{}/tree",
+      "site": "src/client/shared/api/documents.tsx:66"
+    },
+    {
+      "method": "GET",
+      "path": "/profile",
+      "site": "src/client/shared/api/profile.ts:84"
+    },
+    {
+      "method": "GET",
+      "path": "/profile/coverage",
+      "site": "src/client/shared/api/profile.ts:136"
+    },
+    {
+      "method": "GET",
+      "path": "/profile/topics",
+      "site": "src/client/shared/api/profile.ts:175"
+    },
+    {
+      "method": "GET",
+      "path": "/system-nodes",
+      "site": "src/client/shared/api/systemNode.ts:77"
+    },
+    {
+      "method": "GET",
+      "path": "/system-nodes/conflicts",
+      "site": "src/client/shared/api/systemNode.ts:152"
+    },
+    {
+      "method": "GET",
+      "path": "/system-nodes/graph",
+      "site": "src/client/shared/api/systemNode.ts:144"
+    },
+    {
+      "method": "GET",
+      "path": "/system-nodes/{}",
+      "site": "src/client/shared/api/systemNode.ts:87"
+    },
+    {
+      "method": "GET",
+      "path": "/system/disk",
+      "site": "src/client/shared/api/system.ts:45"
+    },
+    {
+      "method": "GET",
+      "path": "/system/settings",
+      "site": "src/client/shared/api/system.ts:34"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks",
+      "site": "src/client/shared/api/tasks.ts:15"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/progress/{}",
+      "site": "src/client/shared/api/tasks.ts:25"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/{}",
+      "site": "src/client/shared/api/tasks.ts:20"
+    },
+    {
+      "method": "PATCH",
+      "path": "/knowledge-bases/{}/graph/edges",
+      "site": "src/client/shared/api/graph.ts:37"
+    },
+    {
+      "method": "POST",
+      "path": "/ai/cost-estimate",
+      "site": "src/client/shared/api/ai.ts:188"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions",
+      "site": "src/client/shared/api/profile.ts:117"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/capture",
+      "site": "src/client/shared/api/profile.ts:141"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/draft/{}",
+      "site": "src/client/shared/api/profile.ts:151"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/draft/{}/confirm",
+      "site": "src/client/shared/api/profile.ts:156"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/draft/{}/reject",
+      "site": "src/client/shared/api/profile.ts:163"
+    },
+    {
+      "method": "POST",
+      "path": "/cognitions/refine",
+      "site": "src/client/shared/api/profile.ts:146"
+    },
+    {
+      "method": "POST",
+      "path": "/drafts",
+      "site": "src/client/shared/api/drafts.ts:65"
+    },
+    {
+      "method": "POST",
+      "path": "/drafts/{}/confirm",
+      "site": "src/client/shared/api/drafts.ts:70"
+    },
+    {
+      "method": "POST",
+      "path": "/drafts/{}/reject",
+      "site": "src/client/shared/api/drafts.ts:74"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases",
+      "site": "src/client/shared/api/kb.ts:32"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/ask",
+      "site": "src/client/shared/api/ai.ts:94"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/chat/sessions",
+      "site": "src/client/shared/api/ai.ts:117"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/distill",
+      "site": "src/client/shared/api/ai.ts:204"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/documents",
+      "site": "src/client/shared/api/documents.tsx:62"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/graph",
+      "site": "src/client/shared/api/graph.ts:32"
+    },
+    {
+      "method": "POST",
+      "path": "/knowledge-bases/{}/scan",
+      "site": "src/client/shared/api/documents.tsx:58"
+    },
+    {
+      "method": "POST",
+      "path": "/personal-distill/distill",
+      "site": "src/client/shared/api/ai.ts:249"
+    },
+    {
+      "method": "POST",
+      "path": "/personal-distill/import",
+      "site": "src/client/shared/api/ai.ts:255"
+    },
+    {
+      "method": "POST",
+      "path": "/personal-distill/scan",
+      "site": "src/client/shared/api/ai.ts:241"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/cognitions/{}/answer",
+      "site": "src/client/shared/api/profile.ts:126"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/onboarding/round",
+      "site": "src/client/shared/api/profile.ts:94"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/onboarding/start",
+      "site": "src/client/shared/api/profile.ts:89"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/topics",
+      "site": "src/client/shared/api/profile.ts:180"
+    },
+    {
+      "method": "POST",
+      "path": "/profile/topics/{}/merge",
+      "site": "src/client/shared/api/profile.ts:185"
+    },
+    {
+      "method": "POST",
+      "path": "/profile:onboarding:finalize",
+      "site": "src/client/shared/api/profile.ts:99"
+    },
+    {
+      "method": "POST",
+      "path": "/profile:onboarding:reset",
+      "site": "src/client/shared/api/profile.ts:107"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes",
+      "site": "src/client/shared/api/systemNode.ts:82"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/generate",
+      "site": "src/client/shared/api/systemNode.ts:109"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/merge",
+      "site": "src/client/shared/api/systemNode.ts:115"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/{}/confirm",
+      "site": "src/client/shared/api/systemNode.ts:103"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/{}/evidence",
+      "site": "src/client/shared/api/systemNode.ts:120"
+    },
+    {
+      "method": "POST",
+      "path": "/system-nodes/{}/links",
+      "site": "src/client/shared/api/systemNode.ts:133"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}/cancel",
+      "site": "src/client/shared/api/tasks.ts:38"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}/pause",
+      "site": "src/client/shared/api/tasks.ts:30"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{}/resume",
+      "site": "src/client/shared/api/tasks.ts:34"
+    },
+    {
+      "method": "PUT",
+      "path": "/documents/{}/content",
+      "site": "src/client/shared/api/documents.tsx:70"
+    },
+    {
+      "method": "PUT",
+      "path": "/knowledge-bases/{}",
+      "site": "src/client/shared/api/kb.ts:37"
+    },
+    {
+      "method": "PUT",
+      "path": "/knowledge-bases/{}/readonly",
+      "site": "src/client/shared/api/kb.ts:46"
+    },
+    {
+      "method": "PUT",
+      "path": "/profile/tags",
+      "site": "src/client/shared/api/profile.ts:103"
+    },
+    {
+      "method": "PUT",
+      "path": "/system-nodes/{}",
+      "site": "src/client/shared/api/systemNode.ts:92"
+    },
+    {
+      "method": "PUT",
+      "path": "/system/settings",
+      "site": "src/client/shared/api/system.ts:40"
+    }
+  ]
+}

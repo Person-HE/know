@@ -1,0 +1,84 @@
+{
+  "method": "Oklab->linear sRGB (Björn Ottosson) + WCAG 2.1 relative luminance",
+  "tokenSource": "src/client/design/tokens.css (v2)",
+  "threshold": 4.5,
+  "light": {
+    "text": {
+      "bg": 8.24,
+      "surface": 8.54,
+      "surface-raised": 8.63
+    },
+    "text-secondary": {
+      "bg": 6.37,
+      "surface": 6.61,
+      "surface-raised": 6.68
+    },
+    "text-tertiary": {
+      "bg": 5.41,
+      "surface": 5.61,
+      "surface-raised": 5.67
+    },
+    "text-muted": {
+      "bg": 4.68,
+      "surface": 4.85,
+      "surface-raised": 4.9
+    },
+    "text-link": {
+      "bg": 5.18,
+      "surface": 5.37,
+      "surface-raised": 5.42
+    },
+    "text-disabled": {
+      "bg": 1.81,
+      "surface": 1.88,
+      "surface-raised": 1.9
+    },
+    "primary-on-solid": 4.55,
+    "primary-on-bg": 4.39
+  },
+  "dark": {
+    "text": {
+      "bg": 8.45,
+      "surface": 7.14,
+      "surface-raised": 6.15
+    },
+    "text-secondary": {
+      "bg": 7.74,
+      "surface": 6.54,
+      "surface-raised": 5.63
+    },
+    "text-tertiary": {
+      "bg": 7.09,
+      "surface": 5.99,
+      "surface-raised": 5.16
+    },
+    "text-muted": {
+      "bg": 6.51,
+      "surface": 5.5,
+      "surface-raised": 4.74
+    },
+    "text-link": {
+      "bg": 6.99,
+      "surface": 5.91,
+      "surface-raised": 5.09
+    },
+    "text-disabled": {
+      "bg": 3.9,
+      "surface": 3.3,
+      "surface-raised": 2.84
+    },
+    "primary-on-solid": 5.5,
+    "primary-on-bg": 5.5
+  },
+  "solve": {
+    "light_max_L_for_4.5_on_bg": 0.294,
+    "light_max_L_for_4.5_on_surface": 0.302,
+    "light_max_L_for_4.5_on_raised": 0.304,
+    "light_max_L_for_7_on_bg": 0.208,
+    "dark_min_L_for_4.5_on_bg": 0.0020000000000000018,
+    "cinnabar_max_L_for_white_aa": 0.43
+  },
+  "bodyTextAA": true,
+  "solidButtonAA": true,
+  "pass": true
+}

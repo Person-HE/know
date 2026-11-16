@@ -1,0 +1,662 @@
+{
+  "startedAt": "2026-11-10T02:07:55.862Z",
+  "window": "REAL electron.exe + file:// prod",
+  "backend": "REAL know-rag :3800",
+  "cdpPort": 54978,
+  "health": {
+    "status": "ok",
+    "uptime": 7675,
+    "version": "1.0.0-v1",
+    "services": {
+      "api": "up",
+      "embedding": "na",
+      "llm": "ollama"
+    }
+  },
+  "backendGraph": {
+    "nodes": 6,
+    "edges": 6,
+    "sampleNode": {
+      "id": "d1_5681054e58",
+      "label": "e2e-import.md",
+      "degree": 0
+    }
+  },
+  "target": "file:///D:/projects/SystemSOP/Know/dist/client/index.html",
+  "hash": "#/graph",
+  "bodySnippet": "CMD/搜索文档 · 切换样方 · 跳转页面\nK\n裂隙成网\n导出\n工作台\n图谱\n问答\n草稿\n知识库\n蒸馏\n认知体系\n设置\n画像\n裂隙成网\n缩小\n212%\n放大\n适配\n导出 JSON\n导出 CSV\n6 样本 · 6 裂隙\nSTAGE\nFREEZE METER\n待命\n待解冻\n0\n裂隙边\n0\n监测\n0",
+  "canvasMeta": [
+    {
+      "dataId": "layer0-selectbox",
+      "cls": "",
+      "w": 1204,
+      "h": 650,
+      "cssW": 1204,
+      "cssH": 650,
+      "style": "user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); outline-style: none; position: absolute; z-index: 3; width: 1204px; height: 650px;"
+    },
+    {
+      "dataId": "layer1-drag",
+      "cls": "",
+      "w": 1204,
+      "h": 650,
+      "cssW": 1204,
+      "cssH": 650,
+      "style": "user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); outline-style: none; position: absolute; z-index: 2; width: 1204px; height: 650px;"
+    },
+    {
+      "dataId": "layer2-node",
+      "cls": "",
+      "w": 1204,
+      "h": 650,
+      "cssW": 1204,
+      "cssH": 650,
+      "style": "user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); outline-style: none; position: absolute; z-index: 1; width: 1204px; height: 650px;"
+    }
+  ],
+  "pixelStats": [
+    {
+      "alphaNonZero": 0,
+      "rgbNonZero": 0,
+      "total": 782600
+    },
+    {
+      "alphaNonZero": 0,
+      "rgbNonZero": 0,
+      "total": 782600
+    },
+    {
+      "alphaNonZero": 180361,
+      "rgbNonZero": 148383,
+      "total": 782600
+    }
+  ],
+  "drawLog": {
+    "calls": 221,
+    "byMethod": {
+      "setTransform": 7,
+      "clearRect": 7,
+      "translate": 79,
+      "scale": 55,
+      "drawImage": 37,
+      "stroke": 12,
+      "fill": 24
+    },
+    "styleFails": [],
+    "sample": [
+      {
+        "m": "setTransform",
+        "args": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "translate",
+        "args": [
+          -673.9905824855359,
+          -364.22762564486345
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "scale",
+        "args": [
+          2.1195857149942423,
+          2.1195857149942423
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "drawImage",
+        "args": [
+          "[obj]",
+          370.67809296601274,
+          182.71067708061733,
+          462.6438140679744
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "setTransform",
+        "args": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer1-drag"
+      },
+      {
+        "m": "translate",
+        "args": [
+          -673.9905824855359,
+          -364.22762564486345
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer1-drag"
+      },
+      {
+        "m": "scale",
+        "args": [
+          2.1195857149942423,
+          2.1195857149942423
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer1-drag"
+      },
+      {
+        "m": "setTransform",
+        "args": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer0-selectbox"
+      },
+      {
+        "m": "translate",
+        "args": [
+          -673.9905824855359,
+          -364.22762564486345
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer0-selectbox"
+      },
+      {
+        "m": "scale",
+        "args": [
+          2.1195857149942423,
+          2.1195857149942423
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer0-selectbox"
+      },
+      {
+        "m": "setTransform",
+        "args": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "translate",
+        "args": [
+          -673.9905824855359,
+          -364.22762564486345
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "scale",
+        "args": [
+          2.1195857149942423,
+          2.1195857149942423
+        ],
+        "fill": "#000000",
+        "stroke": "#000000",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "stroke",
+        "args": [
+          "[obj]"
+        ],
+        "fill": "#000000",
+        "stroke": "rgba(153, 153, 153, 0.9)",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "translate",
+        "args": [
+          712.8969714794122,
+          338.13116137859345
+        ],
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "scale",
+        "args": [
+          20.299999999999997,
+          20.299999999999997
+        ],
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "fill",
+        "args": [
+          "[obj]"
+        ],
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "scale",
+        "args": [
+          0.049261083743842374,
+          0.049261083743842374
+        ],
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "translate",
+        "args": [
+          -712.8969714794122,
+          -338.13116137859345
+        ],
+        "fill": "#ffffff",
+        "stroke": "#ffffff",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "translate",
+        "args": [
+          712.8969714794122,
+          338.13116137859345
+        ],
+        "fill": "rgba(153, 153, 153, 0.9)",
+        "stroke": "rgba(153, 153, 153, 0.9)",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "scale",
+        "args": [
+          20.299999999999997,
+          20.299999999999997
+        ],
+        "fill": "rgba(153, 153, 153, 0.9)",
+        "stroke": "rgba(153, 153, 153, 0.9)",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "fill",
+        "args": [
+          "[obj]"
+        ],
+        "fill": "rgba(153, 153, 153, 0.9)",
+        "stroke": "rgba(153, 153, 153, 0.9)",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "scale",
+        "args": [
+          0.049261083743842374,
+          0.049261083743842374
+        ],
+        "fill": "rgba(153, 153, 153, 0.9)",
+        "stroke": "rgba(153, 153, 153, 0.9)",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "translate",
+        "args": [
+          -712.8969714794122,
+          -338.13116137859345
+        ],
+        "fill": "rgba(153, 153, 153, 0.9)",
+        "stroke": "rgba(153, 153, 153, 0.9)",
+        "alpha": 1,
+        "id": "layer2-node"
+      },
+      {
+        "m": "translate",
+        "args": [
+          682.9119939880721,
+          312.2909730577125
+        ],
+        "fill": "rgba(153, 153, 153, 0.9)",
+        "stroke": "rgba(153, 153, 153, 0.9)",
+        "alpha": 1,
+        "id": "layer2-node"
+      }
+    ],
+    "styles": [
+      {
+        "set": "rgba(255,255,255,1)",
+        "got": "#ffffff"
+      },
+      {
+        "set": "rgba(153,153,153,0.9)",
+        "got": "rgba(153, 153, 153, 0.9)"
+      },
+      {
+        "set": "rgba(255,255,255,1)",
+        "got": "#ffffff"
+      },
+      {
+        "set": "rgba(153,153,153,0.9)",
+        "got": "rgba(153, 153, 153, 0.9)"
+      },
+      {
+        "set": "rgba(255,255,255,1)",
+        "got": "#ffffff"
+      },
+      {
+        "set": "rgba(153,153,153,0.9)",
+        "got": "rgba(153, 153, 153, 0.9)"
+      },
+      {
+        "set": "rgba(255,255,255,1)",
+        "got": "#ffffff"
+      },
+      {
+        "set": "rgba(153,153,153,0.9)",
+        "got": "rgba(153, 153, 153, 0.9)"
+      },
+      {
+        "set": "rgba(255,255,255,1)",
+        "got": "#ffffff"
+      },
+      {
+        "set": "rgba(153,153,153,0.9)",
+        "got": "rgba(153, 153, 153, 0.9)"
+      },
+      {
+        "set": "rgba(255,255,255,1)",
+        "got": "#ffffff"
+      },
+      {
+        "set": "rgba(153,153,153,0.9)",
+        "got": "rgba(153, 153, 153, 0.9)"
+      }
+    ]
+  },
+  "raf": {
+    "ticks": 149,
+    "visibility": "visible",
+    "hidden": false,
+    "focus": true
+  },
+  "cyState": {
+    "fiberHops": 3,
+    "zoom": 2.1195856518256675,
+    "pan": {
+      "x": -673.9905623990519,
+      "y": -364.22761479003464
+    },
+    "container": {
+      "w": 1204,
+      "h": 650
+    },
+    "nodeCount": 6,
+    "edgeCount": 6,
+    "nodes": [
+      {
+        "id": "d1_5681054e58",
+        "pos": {
+          "x": 442.92809296601274,
+          "y": 205.46067708061733
+        },
+        "rpos": {
+          "x": 264.83346824221405,
+          "y": 71.26388836442862
+        },
+        "w": 141,
+        "h": 42,
+        "opacity": "1",
+        "bg": "rgb(153,153,153)",
+        "display": "element"
+      },
+      {
+        "id": "d1_44f955ebb4",
+        "pos": {
+          "x": 631.85822245596,
+          "y": 262.9910052698279
+        },
+        "rpos": {
+          "x": 665.2870599066716,
+          "y": 193.20434653910104
+        },
+        "w": 141,
+        "h": 42,
+        "opacity": "1",
+        "bg": "rgb(153,153,153)",
+        "display": "element"
+      },
+      {
+        "id": "d1_3a3b784afa",
+        "pos": {
+          "x": 761.0719070339871,
+          "y": 359.88116137859345
+        },
+        "rpos": {
+          "x": 939.1665317577856,
+          "y": 398.57133123038955
+        },
+        "w": 141,
+        "h": 42,
+        "opacity": "1",
+        "bg": "rgb(153,153,153)",
+        "display": "element"
+      },
+      {
+        "id": "d1_8a6115cf3f",
+        "pos": {
+          "x": 479.53469398669904,
+          "y": 347.99100526982795
+        },
+        "rpos": {
+          "x": 342.42429452776753,
+          "y": 373.3691269442829
+        },
+        "w": 141,
+        "h": 42,
+        "opacity": "1",
+        "bg": "rgb(153,153,153)",
+        "display": "element"
+      },
+      {
+        "id": "d1_57034c1231",
+        "pos": {
+          "x": 608.748378564726,
+          "y": 444.88116137859345
+        },
+        "rpos": {
+          "x": 616.3037663788809,
+          "y": 578.7361116355713
+        },
+        "w": 141,
+        "h": 42,
+        "opacity": "1",
+        "bg": "rgb(153,153,153)",
+        "display": "element"
+      },
+      {
+        "id": "d1_8ec9a00bfd",
+        "pos": {
+          "x": 442.92809296601274,
+          "y": 242.96067708061733
+        },
+        "rpos": {
+          "x": 264.83346824221405,
+          "y": 150.7483503078912
+        },
+        "w": 119,
+        "h": 27,
+        "opacity": "1",
+        "bg": "rgb(153,153,153)",
+        "display": "element"
+      }
+    ],
+    "bb": {
+      "x1": 370.67809296601274,
+      "y1": 182.71067708061733,
+      "x2": 833.3219070339871,
+      "y2": 467.63116137859345,
+      "w": 462.6438140679744,
+      "h": 284.92048429797615
+    }
+  },
+  "hookControl": 222,
+  "renderTrials": {
+    "callsBefore": 221,
+    "hookCallsAfterControl": 222,
+    "trials": [
+      {
+        "act": "forceRender",
+        "result": "OK",
+        "alphaNonZero": 180432,
+        "drawCalls": 344
+      },
+      {
+        "act": "resize",
+        "result": "OK",
+        "alphaNonZero": 180432,
+        "drawCalls": 353
+      },
+      {
+        "act": "fit",
+        "result": "OK",
+        "alphaNonZero": 159745,
+        "drawCalls": 366
+      },
+      {
+        "act": "styleRefresh",
+        "result": "OK",
+        "alphaNonZero": 159736,
+        "drawCalls": 470
+      }
+    ]
+  },
+  "pixelAfterClearOverride": [
+    {
+      "id": "layer0-selectbox",
+      "alphaNonZero": 0,
+      "urlLen": 39430
+    },
+    {
+      "id": "layer1-drag",
+      "alphaNonZero": 0,
+      "urlLen": 39430
+    },
+    {
+      "id": "layer2-node",
+      "alphaNonZero": 347496,
+      "urlLen": 200378
+    }
+  ],
+  "exported": [
+    {
+      "file": "D:\\projects\\SystemSOP\\Know\\test-artifacts\\graph-layer-0.png",
+      "bytes": 29556
+    },
+    {
+      "file": "D:\\projects\\SystemSOP\\Know\\test-artifacts\\graph-layer-1.png",
+      "bytes": 29556
+    },
+    {
+      "file": "D:\\projects\\SystemSOP\\Know\\test-artifacts\\graph-layer-2.png",
+      "bytes": 150267
+    }
+  ],
+  "mergedPng": {
+    "file": "D:\\projects\\SystemSOP\\Know\\test-artifacts\\graph-merged-real.png",
+    "bytes": 141679
+  },
+  "networkGraph": [
+    {
+      "url": "http://127.0.0.1:3800/api/v1/knowledge-bases/1/graph",
+      "err": "No resource with given identifier found"
+    },
+    {
+      "url": "http://127.0.0.1:3800/api/v1/knowledge-bases/1/graph",
+      "body": "{\"code\":\"OK\",\"data\":{\"nodes\":[{\"id\":\"d1_5681054e58\",\"label\":\"e2e-import.md\",\"degree\":0},{\"id\":\"d1_44f955ebb4\",\"label\":\"api-design.md\",\"degree\":3},{\"id\":\"d1_3a3b784afa\",\"label\":\"architecture.md\",\"degree\":3},{\"id\":\"d1_8a6115cf3f\",\"label\":\"e2e-created.md\",\"degree\":3},{\"id\":\"d1_57034c1231\",\"label\":\"quickstart.md\",\"degree\":3},{\"id\":\"d1_8ec9a00bfd\",\"label\":\"README.md\",\"degree\":0}],\"edges\":[{\"id\":\"e_d88a6b1c3e\",\"source\":\"d1_44f955ebb4\",\"target\":\"d1_3a3b784afa\",\"relationType\":\"relate\",\"relationDesc\":\"同目录\",\"confidence\":0.5,\"isDirected\":false},{\"id\":\"e_4e9cfbfae3\",\"source\":\"d1_44f955ebb4\",\"target\":\"d1_8"
+    }
+  ],
+  "shotTrials": [
+    {
+      "label": "bringToFront",
+      "ok": true,
+      "bytes": 434293,
+      "visibility": "visible",
+      "preErr": null
+    },
+    {
+      "label": "focusEmulation",
+      "ok": true,
+      "bytes": 434508,
+      "visibility": "visible",
+      "preErr": null
+    },
+    {
+      "label": "lifecycleActive",
+      "ok": true,
+      "bytes": 434488,
+      "visibility": "visible",
+      "preErr": null
+    },
+    {
+      "label": "restoreMetricsOverride",
+      "ok": true,
+      "bytes": 426698,
+      "visibility": "visible",
+      "preErr": null
+    }
+  ],
+  "cdpShot": {
+    "label": "bringToFront",
+    "ok": true,
+    "bytes": 434293,
+    "visibility": "visible",
+    "preErr": null
+  },
+  "errors": [],
+  "endedAt": "2026-11-10T02:08:14.312Z"
+}

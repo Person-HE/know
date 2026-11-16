@@ -1,0 +1,9 @@
+# gold.jsonl 的字段形态（真实文件是本机的 eval_data/gold.jsonl，不入库——
+# 问题与 chunk_id 来自你的语料主题，等于把知识库内容交出去）。
+# 一行一条 JSON（jsonl，不许多行 pretty 打印）。
+# 字段：qid 唯一编号；question 口语化问题（禁止照抄文档标题——那是给 BM25 送分）；
+# kb_id 知识库；relevant_chunk_ids gold 块；relevance 分级 2=直接回答 1=部分支撑（nDCG 输入）；
+# expected_answerable=false 的是「知识库答不了的题」（≥15 条，专测拒答/误拒）；
+# qtype ∈ 术语型/语义型/口语型/不可答；note 出题依据必填；verified 人工核对后才 true。
+{"qid": "q001", "question": "长任务中断后怎么继续而不从头再来", "kb_id": 1, "relevant_chunk_ids": ["c_1023_4", "c_1023_5"], "relevance": {"c_1023_4": 2, "c_1023_5": 1}, "expected_answerable": true, "qtype": "语义型", "note": "对应断点续传条款", "verified": true}
+{"qid": "q002", "question": "这只股票明天会涨吗", "kb_id": 1, "relevant_chunk_ids": [], "relevance": {}, "expected_answerable": false, "qtype": "不可答", "note": "知识库不含财经内容，专测拒答", "verified": true}

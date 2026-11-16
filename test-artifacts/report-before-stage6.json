@@ -1,0 +1,605 @@
+{
+  "cdpPort": 60693,
+  "ollamaWasRunningBeforeTest": false,
+  "startedAt": "2026-11-11T00:13:33.604Z",
+  "backend": "know-rag (REAL Python FastAPI) /api/v1 @ :3800",
+  "mode": "真实 Electron 桌面窗口 (file:// prod，无 --headless)；点击=向真实 DOM 元素派发浏览器原生 MouseEvent 序列，键盘=CDP 原生按键事件，截图=CDP；非 API 直调",
+  "inputNote": "本机 Windows DPI 缩放导致 CDP 鼠标坐标整体偏移（点「工作台」落到「问答」，实测证据见 hitDiagnostics），故点击改用元素级原生鼠标事件；React 合成事件、网络请求、渲染均为真实发生。",
+  "renderNote": "本机 CDP 接管的 Electron 窗口默认 document.visibilityState=hidden（rAF 触发 0 次、captureScreenshot 超时、canvas 读回空 backing store）。本轮在 CDP 就绪时开启 Emulation.setFocusEmulationEnabled 使页面 visible，并用 fromSurface:false 抓 CPU 合成视图。图谱判据采用真实 cytoscape 实例状态 + 真实整页截图；像素读回值仅作环境记录，见 report.graphReadback。",
+  "results": [
+    {
+      "name": "后端真身校验（非 mock，真实 know-rag /api/v1）",
+      "status": "pass",
+      "note": "version=1.0.0-v1 vault=true kbs=[{\"id\":1,\"name\":\"冻土样方·技术笔记\",\"docCount\":6},{\"id\":2,\"name\":\"个人画像库\",\"docCount\":2}]"
+    },
+    {
+      "name": "真实窗口可见性 / 渲染循环（非后台冻结页）",
+      "status": "pass",
+      "note": "{\"visibility\":\"visible\",\"hidden\":false,\"rafTicks\":60}"
+    },
+    {
+      "name": "真实窗口首屏（Electron file:// 生产产物）",
+      "status": "pass",
+      "note": "shell=true kbText=true body=CMD/搜索文档 · 切换样方 · 跳转页面 K 新建样方 工作台 图谱 问答 草稿 知识库 蒸馏 认知体系 设置 画像 冻土样方  每个样方是一块独立冻土：文档、裂隙与任务彼此隔离。  冻土样方·技术笔记 活土  本地技术知识库（真实文件扫描）  6 文件 2.4 KB 个人画像库 活土  个人认知沉淀（真实文件扫描"
+    },
+    {
+      "name": "选择知识库（真鼠标点击，验证进入 /workspace）",
+      "status": "pass",
+      "note": "try1=OK[BUTTON:冻土样方·技术笔记活土本地技术知识库（真实文件扫描）6 文件]|hash=#/workspace|store={\"state\":{\"currentKbId\":1},\"version\":0}"
+    },
+    {
+      "name": "工作台·文件树展开 + 点击文件 + 真实 Markdown 预览",
+      "status": "pass",
+      "note": "root=OK notes=OK file=OK selected=true iframe=srcdoc=868 hasRealContent=true"
+    },
+    {
+      "name": "工作台·文件过滤框真实键盘输入",
+      "status": "pass",
+      "note": "type=OK value=architecture"
+    },
+    {
+      "name": "工作台·侧栏折叠/展开（真键盘 Ctrl+B）",
+      "status": "pass",
+      "note": "toggled; bodyLenA=476"
+    },
+    {
+      "name": "图谱·真实渲染（非空白像素 + cytoscape 实例 + 整页截图）",
+      "status": "pass",
+      "note": "backendNodes=6 backendEdges=6 cy={\"nodes\":6,\"edges\":6,\"inView\":6,\"opaque\":6,\"zoom\":2.12,\"container\":{\"w\":1204,\"h\":650}} canvasSizes=[\"1204x650\",\"1204x650\",\"1204x650\"] alphaHits=[0,0,18025] nonBlank=true"
+    },
+    {
+      "name": "图谱·节点点击（检查面板）",
+      "status": "pass",
+      "note": "canvasRect={\"x\":654,\"y\":431.6666717529297,\"w\":1204,\"h\":650}"
+    },
+    {
+      "name": "图谱·生成/导出按钮真实点击",
+      "status": "pass",
+      "note": "clicked=裂隙成网/导出"
+    },
+    {
+      "name": "导航·工作台",
+      "status": "pass",
+      "note": "click=OK hash=#/workspace expected=/workspace"
+    },
+    {
+      "name": "导航·图谱",
+      "status": "pass",
+      "note": "click=OK hash=#/graph expected=/graph"
+    },
+    {
+      "name": "导航·问答",
+      "status": "pass",
+      "note": "click=OK hash=#/chat?session=sess-f0e4c79afb expected=/chat"
+    },
+    {
+      "name": "导航·草稿",
+      "status": "pass",
+      "note": "click=OK hash=#/drafts?status=pending expected=/drafts"
+    },
+    {
+      "name": "导航·蒸馏",
+      "status": "pass",
+      "note": "click=OK hash=#/personal-distill expected=/personal-distill"
+    },
+    {
+      "name": "导航·认知体系",
+      "status": "pass",
+      "note": "click=OK hash=#/cognitive-system expected=/cognitive-system"
+    },
+    {
+      "name": "导航·设置",
+      "status": "pass",
+      "note": "click=OK hash=#/settings expected=/settings"
+    },
+    {
+      "name": "导航·个人画像",
+      "status": "pass",
+      "note": "click=OK hash=#/profile expected=/profile"
+    },
+    {
+      "name": "问答·真实输入 + 发送 + 后端真检索回答",
+      "status": "pass",
+      "note": "type=OK send=OK[DOM] uiAnswer=true uiShowsDbAnswer=true dbAnswer=true session=sess-5c5ce2959b msgRows=2 assistantRows=1 answerHead=本地知识库能够真实扫 bodySnippet=CMD/搜索文档 · 切换样方 · 跳转页面 K 监测站 · 冻土样方·技术笔记 新会话 工作台 图谱 问答 草稿 知识库 蒸馏 认知体系 设置 画像 你 本地知识库能做什么？ AI 本地知识库能够真实扫描本地文件夹生成文档树，并提供浏览知识库、查看文件树、构建图谱、进行问答以及使用认知体系界面等功能（来源：notes/quickstart.md）。此外，它还能够通过纯 Python 后端的 Fa"
+    },
+    {
+      "name": "问答·新建会话",
+      "status": "pass",
+      "note": "click=OK[BUTTON:新会话]"
+    },
+    {
+      "name": "向量 RAG 满血·真实后端 /ask 路由=vector（真嵌入+KNN，非 BM25 降级）",
+      "status": "pass",
+      "note": "route=vector embedding=nomic-embed-text citations=5 ansLen=217"
+    },
+    {
+      "name": "蒸馏·三步向导(扫描来源/全选/开始蒸馏/沉淀入库)",
+      "status": "pass",
+      "note": "clicked=扫描来源/全选/开始蒸馏 | step1=CMD/搜索文档 · 切换样方 · 跳转页面 K 扫描 AI 工具记忆 / 偏好 → 蒸馏过程·经历·经验·认知 → 沉淀进个人知识库 工作台 图谱 问答 草稿 知识库 蒸馏 认知体系 设置 画像 个人经验蒸馏  把散落在本机 AI 工具里的记忆，按「过程 → 经历 → 经验 → | step2=CMD/搜索文档 · 切换样方 · 跳转页面 K 扫描 AI 工具记忆 / 偏好 → 蒸馏过程·经历·经验·认知 → 沉淀进个人知识库 工作台 图谱 问答 草稿 知识库 蒸馏 认知体系 设置 画像 个人经验蒸馏  把散落在本机 AI 工具里的记忆，按「过程 → 经历 → 经验 →"
+    },
+    {
+      "name": "草稿·真实数据准备（经 know-rag 落库，非 mock）",
+      "status": "pass",
+      "note": "docsHttp=200 docsCode=OK docsIsArray=true doc=d1_5681054e58 postCode=OK draftId=draft-5ff33aedd1 pending=8"
+    },
+    {
+      "name": "草稿·打开首条（动态 ID，非 mock 硬编码）",
+      "status": "pass",
+      "note": "click=OK[DOM] item={\"x\":666,\"y\":160.4166717529297,\"txt\":\"draft/draft-5ff33aedd1.md目标：d1_5681054e58待确认\",\"tag\":\"BUTTON\"} hash=#/drafts/draft-5ff33aedd1 detail=true"
+    },
+    {
+      "name": "草稿·确认覆盖真实写盘校验（并还原文件）",
+      "status": "pass",
+      "note": "click=OK[BUTTON:确认覆盖] file=D:\\projects\\SystemSOP\\Know\\kb-data\\demo-vault\\distill\\e2e-import.md bytesBefore=19 bytesAfter=547 wrote=true restored=true"
+    },
+    {
+      "name": "草稿·返回列表",
+      "status": "pass",
+      "note": "click=NO_EL hash=#/drafts?status=pending (确认覆盖后自动回列表亦视为通过)"
+    },
+    {
+      "name": "认知体系·生成候选/确认/图谱/刷新",
+      "status": "pass",
+      "note": "clicked=生成候选节点/体系图谱 body=CMD/搜索文档 · 切换样方 · 跳转页面 K 个人认知体系 已确认 1 个体系节点 工作台 图谱 问答 草稿 知识库 蒸馏 认知体系 设置 画像 蒸馏引擎 体系图谱 图谱领域 全领域 技术 工作 学习 创作 生活 社交 健康 财务 自我 AI 节点 1 · 关系 0 刷新 缩小 500% 放大 适配 支撑 矛盾 修"
+    },
+    {
+      "name": "设置·真实键盘输入 + 保存 + 服务端持久化校验",
+      "status": "pass",
+      "note": "type=OK save=OK[BUTTON:保存] marker=http://127.0.0.1:11434/v1/e2e-02698 serverValue=http://127.0.0.1:11434/v1/e2e-02698 exactMatch=true beforeKeys=5"
+    },
+    {
+      "name": "个人画像·四Tab/标签/主题册/认知录入/重采样真实交互",
+      "status": "pass",
+      "note": "clicked=标签管理/沉淀记录/认知全景/主题册/添加标签/新建主题册/重新采样 types=OK,OK,OK realWriteCalls=[\"PUT /api/v1/profile/tags\",\"POST /api/v1/profile/topics\"] uiHasMarker=false body=剖面采样  认识你的冻土层  通过简短多轮对话勾勒职业与偏好标签。过程会保留，后续可在剖面页随时补充或重采。  待开始 0% 约 5 轮对话 · 耗时约 2 分钟 · 可随时跳过 开始采样 跳过引导  数据仅保存在本机知识库；跳过不会删除已回答内容。  主题册已创建"
+    },
+    {
+      "name": "命令面板（真键盘 Ctrl+K）",
+      "status": "pass",
+      "note": "shellBack=true palette=OPEN"
+    },
+    {
+      "name": "命令面板·关闭（遮罩不残留）",
+      "status": "pass",
+      "note": "stillOpen=false"
+    },
+    {
+      "name": "知识库·真实新建（UI → SQLite 落库校验）",
+      "status": "pass",
+      "note": "open=OK[BUTTON:新建样方] modal=true type=OK click=OK[BUTTON:创建] created={\"id\":11,\"name\":\"E2E真实写入-116441\",\"description\":\"\",\"isReadonly\":false,\"docCount\":1,\"totalSizeBytes\":30,\"createdAt\":\"2026-11-11T00:15:19+00:00\",\"updatedAt\":\"2026-11-11T00:15:19+00:00\"} controls=[{\"ph\":\"例如：研究笔记\",\"type\":\"text\"},{\"ph\":\"\",\"type\":\"text\"},{\"btn\":\"CMD/搜索文档 · 切换样方 · \"},{\"btn\":\"新建样方\"},{\"btn\":\"\"},{\"btn\":\"工作台\"},{\"btn\":\"图谱\"},{\"btn\":\"问答\"},{\"btn\":\"草稿\"},{\"btn\":\"知识库\"},{\"btn\":\"蒸馏\"},{\"btn\":\"认知体系\"},{\"btn\":\"设置\"},{\"btn\":\"画像\"},{\"btn\":\"冻土样方·技术笔记活土本地技术知识库\"}"
+    },
+    {
+      "name": "知识库·真实删除（hover → 确认 → SQLite 校验）",
+      "status": "pass",
+      "note": "hover={\"x\":1063.3333587646484,\"y\":223.66666793823242,\"right\":1256.0000305175781,\"top\":167} hoverEvt=HOVERED delBtn={\"found\":true,\"w\":56,\"display\":\"flex\",\"visibility\":\"visible\"} open=OK[DISPATCHED] confirm=OK[BUTTON:确认删除] stillExists=false | 注：group-hover 按钮用元素级原生事件触发，非物理坐标点击（见 inputNote）"
+    },
+    {
+      "name": "知识库·设置真实保存名称 + 封冻开关（PUT /knowledge-bases/{} · PUT /readonly）",
+      "status": "pass",
+      "note": "nameBtn=OK[BUTTON:保存名称] readonlyBefore=false after=true changed=true restored=false trace=try1=OK/aria=true/apiRo=true"
+    },
+    {
+      "name": "草稿·真实拒绝（POST /drafts/{}/reject）",
+      "status": "pass",
+      "note": "draftId=draft-6c3c99dfcf openHash=#/drafts/draft-6c3c99dfcf rejectClick=OK[BUTTON:拒绝] statusNow=rejected"
+    },
+    {
+      "name": "真实桌面交互 API 契约覆盖率统计",
+      "status": "pass",
+      "note": "expected=77 hit=36 miss=41 uniqueActual=37"
+    },
+    {
+      "name": "输入事件通道统计（浏览器原生 MouseEvent / CDP 原生按键）",
+      "status": "pass",
+      "note": "domEventClicks=49 hitDiagnostics=[{\"tag\":\"BUTTON\",\"txt\":\"冻土样方·技术笔记活土本地技术知识库（真实文件扫描）6 文件\",\"hitTag\":\"P\",\"direct\":true},{\"tag\":\"BUTTON\",\"txt\":\"工作台\",\"hitTag\":\"svg\",\"direct\":true},{\"tag\":\"DIV\",\"txt\":\"root\",\"hitTag\":\"SPAN\",\"direct\":true},{\"tag\":\"DIV\",\"txt\":\"notes\",\"hitTag\":\"SPAN\",\"direct\":true},{\"tag\":\"DIV\",\"txt\":\"📋architecture.md1013 B\",\"hitTag\":\"SPAN\",\"direct\":true},{\"tag\":\"BUTTON\",\"txt\":\"图谱\",\"hitTag\":\"svg\",\"direct\":true},{\"tag\":\"BU"
+    },
+    {
+      "name": "运行期错误汇总（控制台异常 / 4xx / 5xx）",
+      "status": "pass",
+      "note": "consoleErrors=0 realFailedReq=0 abortedOnReload=0 server5xx=0 | "
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "serverErrors": [],
+  "summary": {
+    "pass": 38,
+    "fail": 0,
+    "warn": 0
+  },
+  "layout": {
+    "mainH": 724,
+    "winH": 820,
+    "chain": [
+      {
+        "tag": "main",
+        "h": 724,
+        "disp": "flex"
+      },
+      {
+        "tag": "div",
+        "h": 724,
+        "disp": "flex"
+      },
+      {
+        "tag": "div",
+        "h": 820,
+        "disp": "flex"
+      },
+      {
+        "tag": "div",
+        "h": 820,
+        "disp": "flex"
+      }
+    ],
+    "canvas": {
+      "containerH": 650,
+      "count": 3,
+      "sizes": [
+        "1204x650",
+        "1204x650",
+        "1204x650"
+      ],
+      "alphaHits": [
+        0,
+        0,
+        18025
+      ],
+      "nonBlank": true
+    }
+  },
+  "backendProof": {
+    "health": {
+      "code": "OK",
+      "data": {
+        "status": "ok",
+        "uptime": 815,
+        "version": "1.0.0-v1",
+        "services": {
+          "api": "up",
+          "embedding": "off",
+          "llm": "off"
+        }
+      },
+      "requestId": "3f3273f6c44a"
+    },
+    "isRealKnowRag": true,
+    "vaultDirExists": true,
+    "architectureMdExists": true,
+    "kbList": [
+      {
+        "id": 1,
+        "name": "冻土样方·技术笔记",
+        "docCount": 6
+      },
+      {
+        "id": 2,
+        "name": "个人画像库",
+        "docCount": 2
+      }
+    ]
+  },
+  "apiCoverage": {
+    "note": "启发式归一化比对：expected 来自前端源码 client.<method>(</path>) 扫描；actual 来自本次真实桌面窗口 Network.requestWillBeSent。动态段归一为 {}。未命中项代表本次交互流程未触达，不等于后端缺失。",
+    "expectedCount": 77,
+    "actuallyCalledUnique": 37,
+    "hitCount": 36,
+    "missCount": 41,
+    "hit": [
+      "DELETE /knowledge-bases/{}",
+      "GET /cognitions",
+      "GET /documents/{}/preview",
+      "GET /drafts",
+      "GET /drafts/{}",
+      "GET /drafts/{}/diff",
+      "GET /knowledge-bases",
+      "GET /knowledge-bases/{}",
+      "GET /knowledge-bases/{}/chat/sessions/{}/messages",
+      "GET /knowledge-bases/{}/graph",
+      "GET /knowledge-bases/{}/graph/export",
+      "GET /knowledge-bases/{}/tree",
+      "GET /profile",
+      "GET /profile/coverage",
+      "GET /profile/topics",
+      "GET /system-nodes",
+      "GET /system-nodes/conflicts",
+      "GET /system-nodes/graph",
+      "GET /system/disk",
+      "GET /system/settings",
+      "GET /tasks",
+      "POST /ai/cost-estimate",
+      "POST /drafts/{}/confirm",
+      "POST /drafts/{}/reject",
+      "POST /knowledge-bases",
+      "POST /knowledge-bases/{}/ask",
+      "POST /knowledge-bases/{}/chat/sessions",
+      "POST /knowledge-bases/{}/graph",
+      "POST /personal-distill/distill",
+      "POST /personal-distill/scan",
+      "POST /profile/topics",
+      "POST /system-nodes/generate",
+      "PUT /knowledge-bases/{}",
+      "PUT /knowledge-bases/{}/readonly",
+      "PUT /profile/tags",
+      "PUT /system/settings"
+    ],
+    "miss": [
+      "DELETE /cognitions/{}",
+      "DELETE /knowledge-bases/{}/graph/edges/{}",
+      "DELETE /system-nodes/evidence/{}",
+      "DELETE /system-nodes/links/{}",
+      "DELETE /system-nodes/{}",
+      "GET /documents/{}/content",
+      "GET /drafts/pending-count",
+      "GET /drafts/{}/diff/{}/inline",
+      "GET /health",
+      "GET /knowledge-bases/{}/documents",
+      "GET /system-nodes/{}",
+      "GET /tasks/progress/{}",
+      "GET /tasks/{}",
+      "PATCH /knowledge-bases/{}/graph/edges",
+      "POST /cognitions",
+      "POST /cognitions/capture",
+      "POST /cognitions/draft/{}",
+      "POST /cognitions/draft/{}/confirm",
+      "POST /cognitions/draft/{}/reject",
+      "POST /cognitions/refine",
+      "POST /drafts",
+      "POST /knowledge-bases/{}/distill",
+      "POST /knowledge-bases/{}/documents",
+      "POST /knowledge-bases/{}/scan",
+      "POST /personal-distill/import",
+      "POST /profile/cognitions/{}/answer",
+      "POST /profile/onboarding/round",
+      "POST /profile/onboarding/start",
+      "POST /profile/topics/{}/merge",
+      "POST /profile:onboarding:finalize",
+      "POST /profile:onboarding:reset",
+      "POST /system-nodes",
+      "POST /system-nodes/merge",
+      "POST /system-nodes/{}/confirm",
+      "POST /system-nodes/{}/evidence",
+      "POST /system-nodes/{}/links",
+      "POST /tasks/{}/cancel",
+      "POST /tasks/{}/pause",
+      "POST /tasks/{}/resume",
+      "PUT /documents/{}/content",
+      "PUT /system-nodes/{}"
+    ],
+    "actualRawUnique": [
+      "DELETE /api/v1/knowledge-bases/11",
+      "GET /api/v1/cognitions?page=1&pageSize=200",
+      "GET /api/v1/cognitions?pageSize=20",
+      "GET /api/v1/documents/d1_3a3b784afa/preview",
+      "GET /api/v1/drafts/draft-5ff33aedd1",
+      "GET /api/v1/drafts/draft-5ff33aedd1/diff",
+      "GET /api/v1/drafts/draft-6c3c99dfcf",
+      "GET /api/v1/drafts/draft-6c3c99dfcf/diff",
+      "GET /api/v1/drafts?status=pending&kbId=1&pageSize=50",
+      "GET /api/v1/knowledge-bases",
+      "GET /api/v1/knowledge-bases/1",
+      "GET /api/v1/knowledge-bases/1/chat/sessions/sess-5c5ce2959b/messages",
+      "GET /api/v1/knowledge-bases/1/chat/sessions/sess-a0bc6db43e/messages",
+      "GET /api/v1/knowledge-bases/1/chat/sessions/sess-f0e4c79afb/messages",
+      "GET /api/v1/knowledge-bases/1/graph",
+      "GET /api/v1/knowledge-bases/1/graph/export?format=json",
+      "GET /api/v1/knowledge-bases/1/tree",
+      "GET /api/v1/knowledge-bases/11/tree",
+      "GET /api/v1/profile",
+      "GET /api/v1/profile/coverage",
+      "GET /api/v1/profile/topics?page=1&pageSize=50",
+      "GET /api/v1/system-nodes/conflicts?domain=self",
+      "GET /api/v1/system-nodes/graph",
+      "GET /api/v1/system-nodes?confirmedOnly=true&pageSize=200",
+      "GET /api/v1/system/disk",
+      "GET /api/v1/system/settings",
+      "GET /api/v1/tasks?kbId=1",
+      "GET /api/v1/tasks?kbId=11",
+      "GET /internal/bootstrap",
+      "POST /api/v1/ai/cost-estimate",
+      "POST /api/v1/drafts/draft-5ff33aedd1/confirm",
+      "POST /api/v1/drafts/draft-6c3c99dfcf/reject",
+      "POST /api/v1/knowledge-bases",
+      "POST /api/v1/knowledge-bases/1/ask",
+      "POST /api/v1/knowledge-bases/1/chat/sessions",
+      "POST /api/v1/knowledge-bases/1/graph",
+      "POST /api/v1/personal-distill/distill",
+      "POST /api/v1/personal-distill/scan",
+      "POST /api/v1/profile/topics",
+      "POST /api/v1/system-nodes/generate",
+      "PUT /api/v1/knowledge-bases/1",
+      "PUT /api/v1/knowledge-bases/1/readonly",
+      "PUT /api/v1/profile/tags",
+      "PUT /api/v1/system/settings"
+    ]
+  },
+  "windowTarget": "file:///D:/projects/SystemSOP/Know/dist/client/index.html",
+  "lastStep": "vector RAG route check (real backend /ask)",
+  "windowVisibility": {
+    "visibility": "visible",
+    "hidden": false,
+    "rafTicks": 60
+  },
+  "domClicks": 49,
+  "hitDiagnostics": [
+    {
+      "tag": "BUTTON",
+      "txt": "冻土样方·技术笔记活土本地技术知识库（真实文件扫描）6 文件",
+      "hitTag": "P",
+      "direct": true
+    },
+    {
+      "tag": "BUTTON",
+      "txt": "工作台",
+      "hitTag": "svg",
+      "direct": true
+    },
+    {
+      "tag": "DIV",
+      "txt": "root",
+      "hitTag": "SPAN",
+      "direct": true
+    },
+    {
+      "tag": "DIV",
+      "txt": "notes",
+      "hitTag": "SPAN",
+      "direct": true
+    },
+    {
+      "tag": "DIV",
+      "txt": "📋architecture.md1013 B",
+      "hitTag": "SPAN",
+      "direct": true
+    },
+    {
+      "tag": "BUTTON",
+      "txt": "图谱",
+      "hitTag": "svg",
+      "direct": true
+    },
+    {
+      "tag": "BUTTON",
+      "txt": "裂隙成网",
+      "hitTag": "SPAN",
+      "direct": true
+    },
+    {
+      "tag": "BUTTON",
+      "txt": "导出",
+      "hitTag": "LI",
+      "direct": false
+    },
+    {
+      "tag": "BUTTON",
+      "txt": "工作台",
+      "hitTag": "svg",
+      "direct": true
+    },
+    {
+      "tag": "BUTTON",
+      "txt": "图谱",
+      "hitTag": "svg",
+      "direct": true
+    },
+    {
+      "tag": "BUTTON",
+      "txt": "问答",
+      "hitTag": "svg",
+      "direct": true
+    },
+    {
+      "tag": "BUTTON",
+      "txt": "草稿",
+      "hitTag": "svg",
+      "direct": true
+    }
+  ],
+  "cytoscape": {
+    "nodes": 6,
+    "edges": 6,
+    "inView": 6,
+    "opaque": 6,
+    "zoom": 2.12,
+    "container": {
+      "w": 1204,
+      "h": 650
+    }
+  },
+  "graphReadback": {
+    "reliable": true,
+    "note": "窗口已置为 visible，rAF 与 canvas 绘制循环正常；getImageData 采样为真实渲染像素",
+    "alphaHits": [
+      0,
+      0,
+      18025
+    ],
+    "nonBlank": true
+  },
+  "uiEvidence": {
+    "libraryModal": {
+      "createOpen": "OK[BUTTON:新建样方]",
+      "modalOk": true,
+      "blockers": 0,
+      "controlsDump": [
+        {
+          "ph": "例如：研究笔记",
+          "type": "text"
+        },
+        {
+          "ph": "",
+          "type": "text"
+        },
+        {
+          "btn": "CMD/搜索文档 · 切换样方 · "
+        },
+        {
+          "btn": "新建样方"
+        },
+        {
+          "btn": ""
+        },
+        {
+          "btn": "工作台"
+        },
+        {
+          "btn": "图谱"
+        },
+        {
+          "btn": "问答"
+        },
+        {
+          "btn": "草稿"
+        },
+        {
+          "btn": "知识库"
+        },
+        {
+          "btn": "蒸馏"
+        },
+        {
+          "btn": "认知体系"
+        },
+        {
+          "btn": "设置"
+        },
+        {
+          "btn": "画像"
+        },
+        {
+          "btn": "冻土样方·技术笔记活土本地技术知识库"
+        },
+        {
+          "btn": "设置"
+        },
+        {
+          "btn": ""
+        },
+        {
+          "btn": "个人画像库活土个人认知沉淀（真实文件"
+        },
+        {
+          "btn": "设置"
+        },
+        {
+          "btn": ""
+        },
+        {
+          "btn": ""
+        },
+        {
+          "btn": "取消"
+        },
+        {
+          "btn": "创建"
+        }
+      ]
+    }
+  },
+  "testVaultCleaned": "D:\\projects\\SystemSOP\\Know\\kb-data\\E2E真实写入-116441",
+  "testDraftIds": [
+    "draft-6c3c99dfcf"
+  ],
+  "abortedRequests": 0,
+  "realFailures": [],
+  "endedAt": "2026-11-11T00:15:38.846Z"
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KB Tool 修复交付 · 2026-09-01</title>
+<style>
+  :root {
+    --ink: #1a1d23; --ink-2: #4a5058; --ink-3: #878e98;
+    --paper: #ffffff; --paper-2: #f7f8fa; --line: #e4e7ec;
+    --accent: #2456c7; --accent-soft: #eef3fd;
+    --ok: #1a7f4b; --ok-soft: #e9f6ef; --warn: #9a6b16; --warn-soft: #fdf4e3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Source Han Serif SC", "Noto Serif SC", Georgia, "Microsoft YaHei", serif;
+    color: var(--ink); background: var(--paper);
+    line-height: 1.85; font-size: 16px;
+    max-width: 920px; margin: 0 auto; padding: 56px 32px 96px;
+  }
+  .doc-meta { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; color: var(--ink-3); letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-size: 34px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; letter-spacing: .01em; }
+  .lede { font-size: 17px; color: var(--ink-2); margin-bottom: 40px; max-width: 62ch; }
+  h2 {
+    font-family: "Microsoft YaHei", sans-serif; font-size: 20px; font-weight: 700;
+    margin: 56px 0 20px; padding-top: 28px; border-top: 3px solid var(--ink);
+  }
+  h2 .no { color: var(--accent); margin-right: 10px; font-variant-numeric: tabular-nums; }
+  h3 { font-family: "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; margin: 28px 0 10px; }
+  p { margin-bottom: 14px; max-width: 70ch; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-family: "Microsoft YaHei", sans-serif; font-size: 13.5px; }
+  th { text-align: left; padding: 9px 12px; border-bottom: 2px solid var(--ink); font-weight: 700; white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:hover td { background: var(--paper-2); }
+  code {
+    font-family: Consolas, "JetBrains Mono", monospace; font-size: 13px;
+    background: var(--paper-2); border: 1px solid var(--line);
+    padding: 1px 6px; border-radius: 3px;
+  }
+  pre {
+    background: #14161a; color: #e8eaee; border-radius: 6px;
+    padding: 18px 20px; overflow-x: auto; margin: 14px 0 26px;
+    font-size: 13px; line-height: 1.7;
+  }
+  pre code { background: none; border: none; color: inherit; padding: 0; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .pill {
+    display: inline-block; font-family: "Microsoft YaHei", sans-serif; font-size: 12px;
+    padding: 2px 10px; border-radius: 99px; margin-right: 6px; white-space: nowrap;
+  }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .figure { margin: 22px 0 30px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .figure img { display: block; width: 100%; }
+  .figure figcaption {
+    font-family: "Microsoft YaHei", sans-serif; font-size: 12.5px; color: var(--ink-3);
+    padding: 9px 14px; border-top: 1px solid var(--line); background: var(--paper-2);
+  }
+  .kv { display: grid; grid-template-columns: 180px 1fr; gap: 4px 18px; margin: 14px 0 24px; font-size: 14.5px; }
+  .kv dt { font-family: "Microsoft YaHei", sans-serif; font-weight: 700; color: var(--ink-2); }
+  .kv dd { margin: 0; }
+  .toc { columns: 2; gap: 40px; font-family: "Microsoft YaHei", sans-serif; font-size: 14px; margin: 18px 0 8px; }
+  .toc a { color: var(--ink); text-decoration: none; display: block; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .toc a:hover { color: var(--accent); }
+  .toc .n { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 8px; }
+  footer { margin-top: 72px; padding-top: 20px; border-top: 3px solid var(--ink); font-family: "Microsoft YaHei", sans-serif; font-size: 13px; color: var(--ink-3); }
+  @media (max-width: 720px) { body { padding: 36px 18px 64px; } .toc { columns: 1; } .kv { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="doc-meta">Kb-Tool / Windows 桌面端 / 交付记录</div>
+<h1>文件夹展开 · 资源管理器跳转 · 桌面端修复 · CLI 补全</h1>
+<p class="lede">D:\project\Know 知识库工具本轮修复交付：文件树展开受控化、每个文件/文件夹可跳转资源管理器、桌面端三项致命缺陷修复、CLI 从 7 组命令补全至 12 组并补齐帮助与错误处理，另附 Windows 绿色版打包。</p>
+
+<nav class="toc">
+  <a href="#fix"><span class="n">01</span>修复清单与根因</a>
+  <a href="#run"><span class="n">02</span>运行方式</a>
+  <a href="#cli"><span class="n">03</span>CLI 命令总览</a>
+  <a href="#verify"><span class="n">04</span>验证记录</a>
+  <a href="#known"><span class="n">05</span>已知问题</a>
+  <a href="#map"><span class="n">06</span>维护速查</a>
+</nav>
+
+<h2 id="fix"><span class="no">01</span>修复清单与根因</h2>
+<table>
+  <tr><th style="width:36px">#</th><th style="width:150px">问题</th><th>根因</th><th>修复</th></tr>
+  <tr>
+    <td>1</td><td>文件夹展不开</td>
+    <td><code>handleToggleExpand</code> 是空函数，<code>isExpanded</code> 恒为 false，点击目录无任何效果</td>
+    <td>展开态受控化（<code>expandedSet</code>，relPath 为键）；点击整行或折叠箭头均可；切库重置；深链逐层展开祖先</td>
+  </tr>
+  <tr>
+    <td>2</td><td>无"跳转到文件所在位置"</td>
+    <td>右键菜单空实现；IPC 有通道无入口；目录需要"进入"而非"选中"</td>
+    <td>FileTree 内置右键菜单（展开/收起 · 打开所在位置 · 系统默认程序打开）+ 行内「⋮」按钮；主进程 <code>revealKbPath</code>/<code>openKbPath</code> 按 <code>%DATA%/&lt;库名&gt;/&lt;relPath&gt;</code> 解析</td>
+  </tr>
+  <tr>
+    <td>3</td><td>桌面端不稳/IPC 全失效</td>
+    <td><strong>preload 路径拼错</strong>（找 <code>dist/main/main/preload/</code>，实际在 <code>dist/main/preload/</code>）；GPU FATAL；<code>--disable-software-rasterizer</code> 连软渲染一起禁</td>
+    <td>修正 PRELOAD_PATH；GPU 不可用默认软渲染（<code>KB_DISABLE_GPU=0</code> 可关）；保留 SwiftShader 兜底</td>
+  </tr>
+  <tr>
+    <td>4</td><td>导入文件夹是占位</td>
+    <td>按钮只做 500ms 假 loading</td>
+    <td>系统目录选择框 → 主进程拷贝进库 → <code>scan(dir)</code> 入库 → 树/任务自动刷新；越上限有提示</td>
+  </tr>
+  <tr>
+    <td>5</td><td>CLI 不完整</td>
+    <td>缺 tree/open/kb list/remove/task cancel；distill 把路径当 docId 必然失败；无单命令帮助</td>
+    <td>新增 6 命令 + <code>kb help &lt;cmd&gt;</code>；distill 先解析 relPath→docId；统一退出码与中文错误</td>
+  </tr>
+  <tr>
+    <td>6</td><td>类型与后端漂移</td>
+    <td>renderer <code>ScanResult</code> 字段陈旧</td>
+    <td>对齐后端 DTO 真实字段</td>
+  </tr>
+</table>
+
+<p>安全设计：所有跳转/打开/导入 IPC 在主进程做路径校验（拒绝 <code>..</code>、盘符、保留名、非法字符，<code>startsWith</code> 双重防越界），渲染进程不接触绝对路径拼接。</p>
+
+<h2 id="run"><span class="no">02</span>运行方式</h2>
+<h3>方式 A · 源码运行（开发）</h3>
+<pre><code>cd D:\project\Know\kb-tool
+npm install          # 已安装可跳过
+npm run build:all
+npm run desktop      # 启动 Windows 桌面应用</code></pre>
+
+<h3>方式 B · 绿色版（免安装，推荐日常用）</h3>
+<pre><code>npm run pack:win                 # 产出 dist-pack\KBTool\
+dist-pack\KBTool\"KB Tool.exe"</code></pre>
+<p>绿色版自带 <code>resources\node.exe</code> 后端运行时，<strong>不依赖系统 Node</strong>，可拷贝到任意 Windows 10/11 机器使用。数据目录 <code>%APPDATA%\KnowledgeBase\</code>，每个知识库=一个子目录。</p>
+
+<h2 id="cli"><span class="no">03</span>CLI 命令总览（12 组）</h2>
+<table>
+  <tr><th>命令</th><th>作用</th><th>状态</th></tr>
+  <tr><td><code>kb query "&lt;问题&gt;" --kb-name &lt;库&gt;</code></td><td>知识库 AI 问答（--top-k / --json）</td><td><span class="pill pill-ok">实测通过</span></td></tr>
+  <tr><td><code>kb add "&lt;相对路径&gt;" --kb-name &lt;库&gt;</code></td><td>导入（--no-recursive 可选）</td><td><span class="pill pill-ok">实测通过</span></td></tr>
+  <tr><td><code>kb distill "&lt;相对路径&gt;" --kb-name &lt;库&gt;</code></td><td>文档蒸馏（自动解析 docId）</td><td><span class="pill pill-ok">实测通过</span></td></tr>
+  <tr><td><code>kb tree --kb-name &lt;库&gt; [--files] [--depth]</code></td><td>树形浏览目录结构</td><td><span class="pill pill-ok">新增</span></td></tr>
+  <tr><td><code>kb open "&lt;相对路径&gt;" --kb-name &lt;库&gt;</code></td><td>资源管理器定位（= 桌面端"打开所在位置"）</td><td><span class="pill pill-ok">新增</span></td></tr>
+  <tr><td><code>kb graph generate|export</code></td><td>图谱生成/导出（json|dot）</td><td><span class="pill pill-ok">实测通过</span></td></tr>
+  <tr><td><code>kb task list|progress|pause|resume|cancel</code></td><td>任务管理（progress --watch）</td><td><span class="pill pill-ok">cancel 新增</span></td></tr>
+  <tr><td><code>kb ls [--kb-name]</code></td><td>列库 / 列文档</td><td><span class="pill pill-ok">实测通过</span></td></tr>
+  <tr><td><code>kb kb create|list|remove|readonly</code></td><td>知识库 CRUD（remove 需 --yes）</td><td><span class="pill pill-ok">list/remove 新增</span></td></tr>
+  <tr><td><code>kb help / kb help &lt;命令&gt;</code></td><td>总览 / 单命令详细帮助</td><td><span class="pill pill-ok">新增</span></td></tr>
+</table>
+<p>退出码约定：0 成功 / 1 通用 / 2 参数 / 3 服务未启动 / 4 版本不兼容 / 5 权限 / 6 超时。CLI 与桌面端共用同一后端与令牌（<code>%DATA%\.token</code>），操作结果一致。</p>
+
+<h2 id="verify"><span class="no">04</span>验证记录（全部实际执行）</h2>
+<table>
+  <tr><th style="width:220px">验证项</th><th style="width:70px">结果</th><th>证据 / 抽查值</th></tr>
+  <tr><td>TypeScript 全量类型检查</td><td><span class="ok">✓</span></td><td>server/main/cli/renderer 四个 tsconfig 全部 exit=0</td></tr>
+  <tr><td>单元测试</td><td><span class="ok">✓</span></td><td>vitest <strong>19/19 通过</strong>（args 5 · preview 3 · import 4 · kbLifecycle 7）</td></tr>
+  <tr><td>完整构建</td><td><span class="ok">✓</span></td><td><code>npm run build:all</code> exit=0，五入口产物齐全</td></tr>
+  <tr><td>后端核心回归</td><td><span class="ok">✓</span></td><td>E2E测试库(kbId=8)：scan <code>added=9, dirs=5, files=4</code>；tree 返回完整 4 层嵌套</td></tr>
+  <tr><td>桌面端启动</td><td><span class="ok">✓</span></td><td>日志 <code>[main] 窗口已创建</code>；<code>window.kbBridge = true</code>（修复前 false）</td></tr>
+  <tr><td>文件树展开（UI 实点）</td><td><span class="ok">✓</span></td><td>CDP 点击后 treeitem 3→4，子文件"追加 文档.md"出现；4 层深链展开后 9 项可见</td></tr>
+  <tr><td>右键菜单</td><td><span class="ok">✓</span></td><td>实测菜单项：展开文件夹 / 打开所在位置 / 用系统默认程序打开</td></tr>
+  <tr><td>跳转（中文+空格+深层）</td><td><span class="ok">✓</span></td><td><code>中文 目录/带 空格 文件.md</code>、第四层 <code>最深处笔记.md</code>，UI 与 CLI 双通道成功</td></tr>
+  <tr><td>防越界</td><td><span class="ok">✓</span></td><td><code>../越界</code> → "路径包含非法段：.."；不存在路径 → 明确文案</td></tr>
+  <tr><td>CLI 错误处理</td><td><span class="ok">✓</span></td><td>未找到文档/缺参/越界均 exit=2 + 中文提示；服务未启动 exit=3</td></tr>
+  <tr><td>打包版独立运行</td><td><span class="ok">✓</span></td><td>dist-pack 清场后独立启动：uptime=19s 证明服务由打包版拉起，health <code>status=ok db=ok</code>，主窗口正常</td></tr>
+  <tr><td>打包脚本安全性</td><td><span class="ok">✓</span></td><td>prune 仅在包内副本执行，源码 <code>node_modules</code> 完整（tsc/electron 可用）</td></tr>
+</table>
+
+<div class="figure">
+  <img src="../e2e-screenshots/desktop-e2e-reveal.png" alt="桌面端实测截图：4 层中文深层目录展开">
+  <figcaption>实测截图：E2E测试库 4 层中文深层目录全部展开，深链精确定位"最深处笔记.md"，预览与任务面板正常、无报错。</figcaption>
+</div>
+
+<h2 id="known"><span class="no">05</span>已知问题（非本次引入）</h2>
+<p><span class="pill pill-warn">提示</span> 无 GPU 环境打包版首启可能出现 <code>pak</code> 加载告警，界面功能不受影响；可清 GPUCache 后复测。</p>
+<p><span class="pill pill-warn">下迭代</span> 拖拽导入暂为引导提示（请用"导入文件夹"按钮）；完整支持需渲染层拖拽路径换算。</p>
+<p><span class="pill pill-warn">预期</span> 空库图谱导出为 <code>{}</code>；AI 问答/蒸馏需在设置页配置 Provider 后可用。</p>
+
+<h2 id="map"><span class="no">06</span>维护速查</h2>
+<table>
+  <tr><th style="width:280px">要改什么</th><th>去哪改</th></tr>
+  <tr><td>文件树交互 / 右键菜单项</td><td><code>src/renderer/components/business/FileTree/FileTree.tsx</code></td></tr>
+  <tr><td>工作台（展开受控 / 跳转 / 导入流）</td><td><code>src/renderer/pages/workspace/WorkspacePage.tsx</code></td></tr>
+  <tr><td>主进程（IPC / 路径校验 / GPU 开关）</td><td><code>src/main/index.ts</code></td></tr>
+  <tr><td>IPC 契约（三端共享）</td><td><code>src/shared/ipc.ts</code>（改完 <code>npm run build:main</code>）</td></tr>
+  <tr><td>CLI 命令 / 帮助文案</td><td><code>src/cli/index.ts</code>（路由+HELP 表）· <code>src/cli/commands.ts</code></td></tr>
+  <tr><td>数据目录 / 端口</td><td>环境变量 <code>KB_DATA_DIR</code> / <code>KB_PORT</code></td></tr>
+  <tr><td>打包产物构成</td><td><code>scripts/pack-win.js</code></td></tr>
+</table>
+
+<footer>
+  KB Tool · Windows 桌面端修复交付 · 2026-09-01 · Node v22.22.0 / Electron 31.7.7 / 构建与 19 项测试全绿<br>
+  本文档同源 Markdown：<code>D:\project\Know\kb-tool\docs\交付文档-2026-09-01.md</code>
+</footer>
+
+</body>
+</html>

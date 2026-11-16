@@ -1,0 +1,115 @@
+{
+  "startedAt": "2026-11-09T08:40:25.582Z",
+  "backend": "mock_backend.py @ :3800",
+  "results": [
+    {
+      "name": "初始加载（知识库列表）",
+      "status": "pass",
+      "note": "hash=#/libraries?returnUrl=%2Fworkspace"
+    },
+    {
+      "name": "选择知识库",
+      "status": "pass",
+      "note": "click=OK hash=#/workspace"
+    },
+    {
+      "name": "工作台·文件树展开+点击文件预览",
+      "status": "pass",
+      "note": "expandRoot=OK expandNotes=OK fileClick=OK selected=true iframe=OK srcdoc=y src=n"
+    },
+    {
+      "name": "工作台·侧栏折叠/展开(⌘B)",
+      "status": "pass",
+      "note": "metaB=OK"
+    },
+    {
+      "name": "图谱·画布渲染(节点可见)",
+      "status": "pass",
+      "note": "layout={\"mainH\":724,\"mainDisp\":\"flex\",\"chain\":[{\"tag\":\"main\",\"cls\":\"flex min-w-0 flex-1 flex-col overflow-\",\"h\":724,\"disp\":\"flex\"},{\"tag\":\"div\",\"cls\":\"flex flex-1 overflow-hidden\",\"h\":724,\"disp\":\"flex\"},{\"tag\":\"div\",\"cls\":\"flex h-screen flex-col overflow-hidden\",\"h\":820,\"disp\":\"flex\"},{\"tag\":\"div\",\"cls\":\"\",\"h\":820,\"disp\":\"flex\"}],\"winH\":820,\"canvas\":{\"containerH\":650,\"canvasCount\":3,\"canvasSizes\":[\"1204x650\",\"1204x650\",\"1204x650\"],\"nonBlank\":true}}"
+    },
+    {
+      "name": "图谱·节点点击(检查面板)",
+      "status": "pass",
+      "note": "click=OK"
+    },
+    {
+      "name": "导航·工作台",
+      "status": "pass",
+      "note": "click=OK hash=#/workspace"
+    },
+    {
+      "name": "导航·图谱",
+      "status": "pass",
+      "note": "click=OK hash=#/graph"
+    },
+    {
+      "name": "导航·问答",
+      "status": "pass",
+      "note": "click=OK hash=#/chat?session=sess-mock-0001"
+    },
+    {
+      "name": "导航·草稿",
+      "status": "pass",
+      "note": "click=OK hash=#/drafts?status=pending"
+    },
+    {
+      "name": "导航·蒸馏",
+      "status": "pass",
+      "note": "click=OK hash=#/personal-distill"
+    },
+    {
+      "name": "导航·认知体系",
+      "status": "pass",
+      "note": "click=OK hash=#/cognitive-system"
+    },
+    {
+      "name": "导航·设置",
+      "status": "pass",
+      "note": "click=OK hash=#/settings"
+    },
+    {
+      "name": "导航·个人画像",
+      "status": "pass",
+      "note": "click=OK hash=#/profile"
+    },
+    {
+      "name": "问答·发送问题",
+      "status": "pass",
+      "note": "type=OK send=OK"
+    },
+    {
+      "name": "蒸馏·扫描/蒸馏/导入",
+      "status": "pass",
+      "note": "clicked=扫描来源"
+    },
+    {
+      "name": "草稿·打开首条",
+      "status": "pass",
+      "note": "click=OK"
+    },
+    {
+      "name": "设置·交互控件",
+      "status": "pass",
+      "note": "click=OK"
+    },
+    {
+      "name": "个人画像·引导",
+      "status": "pass",
+      "note": "click=NO_EL"
+    },
+    {
+      "name": "命令面板(Ctrl+K)",
+      "status": "pass",
+      "note": "dispatch=OK palette=OPEN"
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "summary": {
+    "pass": 20,
+    "fail": 0,
+    "warn": 0
+  },
+  "layout": "{\"mainH\":724,\"mainDisp\":\"flex\",\"chain\":[{\"tag\":\"main\",\"cls\":\"flex min-w-0 flex-1 flex-col overflow-\",\"h\":724,\"disp\":\"flex\"},{\"tag\":\"div\",\"cls\":\"flex flex-1 overflow-hidden\",\"h\":724,\"disp\":\"flex\"},{\"tag\":\"div\",\"cls\":\"flex h-screen flex-col overflow-hidden\",\"h\":820,\"disp\":\"flex\"},{\"tag\":\"div\",\"cls\":\"\",\"h\":820,\"disp\":\"flex\"}],\"winH\":820,\"canvas\":{\"containerH\":650,\"canvasCount\":3,\"canvasSizes\":[\"1204x650\",\"1204x650\",\"1204x650\"],\"nonBlank\":true}}",
+  "endedAt": "2026-11-09T08:41:25.974Z"
+}

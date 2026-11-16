@@ -1,0 +1,8 @@
+[27828:1113/112934.408:ERROR:node_bindings.cc(379)] Most NODE_OPTIONs are not supported in packaged apps. See documentation for more details.
+[main] app ready
+[main] 窗口已创建（首帧立即可见）
+[main] Python 后端已拉起 (PID: 25504)
+[main] Ollama 状态: running=true, started=false
+[main] Python 后端已就绪
+[main] Python 后端已就绪
+[main] Python 后端已就绪

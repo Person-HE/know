@@ -1,0 +1,2 @@
+﻿Target: D:\projects\SystemSOP\Know\dist-pack\KBTool\KB Tool.exe
+WorkDir: D:\projects\SystemSOP\Know\dist-pack\KBTool
